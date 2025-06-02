@@ -1,0 +1,24 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Spatie\Permission\Traits\HasRoles;
+
+class Profesiones extends Model
+{
+    protected $fillable = ['profesion', 'cargo','grado_aca',
+    'descripcion','gestion',
+'instituto','ciudad_pais','folio_g',
+'titulo1', 'descripcion1','gestion1','instituto1',
+'ciudad_pais1','folio_g1',
+'titulo2', 'descripcion2','gestion2','instituto2',
+'ciudad_pais2','folio_g2',
+'xp_desde', 'xp_hasta','xp_cargo','xp_nom_empre','motivo',
+'xp_folio'
+];
+    public function datos()
+    {
+        return $this->hasMany(\App\Models\Datos::class, 'id', 'id_profesiones');
+    }
+}
