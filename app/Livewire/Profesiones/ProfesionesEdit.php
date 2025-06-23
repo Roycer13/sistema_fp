@@ -3,6 +3,7 @@
 namespace App\Livewire\Profesiones;
 
 use App\Models\Profesiones;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ProfesionesEdit extends Component
@@ -17,6 +18,11 @@ class ProfesionesEdit extends Component
     $xp_nom_empre,$motivo,$xp_folio,$profesiones;
 
     public function mount($id){
+        $finansa = Profesiones::findOrFail($id);
+
+    if (!Auth::user()->hasRole('admin') && $finansa->user_id !== Auth::id()) {
+        abort(403, 'No tienes permiso para ver esta información');
+    }
         $this-> profesiones = Profesiones::find($id);
         $this-> profesion= $this->profesiones->profesion;
         $this-> cargo= $this->profesiones->cargo;

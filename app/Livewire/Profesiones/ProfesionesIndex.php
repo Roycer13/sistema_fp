@@ -3,13 +3,21 @@
 namespace App\Livewire\Profesiones;
 
 use App\Models\Profesiones;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ProfesionesIndex extends Component
 {
     public function render()
     {
+
         $profesiones = Profesiones::get();
+        $query = Profesiones::query();
+
+    if (!Auth::user()->hasRole('admin')) {
+        $query->where('user_id', Auth::id());
+    }
+    $profesiones = $query->get();
 
         return view('livewire.profesiones.profesiones-index',compact('profesiones'));
     }

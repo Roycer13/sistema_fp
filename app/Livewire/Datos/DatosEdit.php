@@ -1,9 +1,11 @@
 <?php
 
 namespace App\Livewire\Datos;
-
 use App\Models\Datos;
+use App\Models\Documentos;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
+
 
 class DatosEdit extends Component
 {   public $foto,$grado,$especialidad,$nombres,
@@ -19,9 +21,16 @@ class DatosEdit extends Component
     public $id_finansas;
     public $id_familiares;
     public $id_profesiones;
-    public $documento,$finansas,$familiar,$profesiones; 
+    public $documento,$finansas,$familiar,$profesiones;
+
 
     public function mount($id){
+
+        $finansa = Datos::findOrFail($id);
+
+    if (!Auth::user()->hasRole('admin') && $finansa->user_id !== Auth::id()) {
+        abort(403, 'No tienes permiso para ver esta información');
+    }
         $this-> datos = Datos::find($id);
         $this-> foto= $this->datos->foto;
         $this-> grado= $this->datos->grado;
@@ -53,6 +62,9 @@ class DatosEdit extends Component
         $this-> id_finansas= $this->datos->id_finansas;
         $this-> id_familiares= $this->datos->id_familiares;
         $this-> id_profesiones= $this->datos->id_profesiones;
+         if (Auth::id() !== $this->datos->user_id) {
+        abort(403, 'No tienes permiso para editar este dato.');
+    }
 
     }
 public function guardar() {
@@ -118,4 +130,5 @@ public function guardar() {
     {
         return view('livewire.datos.datos-edit');
     }
+
 }

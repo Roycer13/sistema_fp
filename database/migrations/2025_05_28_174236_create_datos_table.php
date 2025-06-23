@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('especialidad')->nullable();
             $table->string('nombres');
             $table->string('apellido_pat');
-            $table->string('apellido_mat');
+            $table->string('apellido_mat')->nullable();
             $table->date('fecha_nac');
             $table->string('provincia');
             $table->string('canton');
@@ -44,7 +44,6 @@ return new class extends Migration
             $table->unsignedBigInteger('id_finansas');
             $table->unsignedBigInteger('id_familiares');
             $table->unsignedBigInteger('id_profesiones');
-
 
             $table->foreign('id_asistencias')->references('id')->on('asistencias')->onDelete('cascade');
             $table->foreign('id_eventos')->references('id')->on('eventos')->onDelete('cascade');

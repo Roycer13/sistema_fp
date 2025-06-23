@@ -12,6 +12,7 @@ class EventosCreate extends Component
     {
         $eventos = Eventos::get();
 
+
         return view('livewire.eventos.eventos-create');
     }
 }

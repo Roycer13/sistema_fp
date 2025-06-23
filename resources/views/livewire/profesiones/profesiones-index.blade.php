@@ -26,7 +26,9 @@
   <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
     <thead class="text-xs text-blue-200 uppercase bg-gray-50 dark:bg-gray-700 dark:text-tex">
       <tr>
+@can('profesiones.ver')
         <th scope="col" class="px-6 py-3">ID</th>
+@endcan
         <th scope="col" class="px-6 py-3">Profesion</th>
         <th scope="col" class="px-6 py-3">Cargo</th>
         <th scope="col" class="px-6 py-3">Grado academico</th>
@@ -38,7 +40,9 @@
     <tbody>
         @foreach ($profesiones as $profesione)
         <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800">
+@can('profesiones.ver')
         <td class="px-6 py-2 font-medium text-gray-900 dark:text-white">{{$profesione->id}}</td>
+@endcan
         <td class="px-6 py-2 text-cyan-500 dark:text-gray-300">{{$profesione->profesion}}</td>
         <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$profesione->cargo}}</td>
         <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$profesione->grado_aca}}</td>

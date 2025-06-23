@@ -1,10 +1,15 @@
 <div>
+    @php use Illuminate\Support\Str; @endphp
+
     <div class="relative mb-6 w-full">
     <flux:heading size="xl" level="1">{{ __('Documentos') }}</flux:heading>
     <flux:subheading size="lg" class="mb-6">{{ __('Documentacion personal') }}</flux:subheading>
     <flux:separator variant="subtle" />
     @vite('/resources/css/app.css')
      @vite(['/resources/css/app.css', '/resources/js/app.js'])
+     @livewireStyles
+@livewireScripts
+
     </div>
 
     <div>
@@ -26,7 +31,9 @@
   <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
     <thead class="text-xs text-blue-200 uppercase bg-gray-50 dark:bg-gray-700 dark:text-tex">
       <tr>
+@can('documentos.ver')
         <th scope="col" class="px-6 py-3">ID</th>
+@endcan
         <th scope="col" class="px-6 py-3">Carnet</th>
         <th scope="col" class="px-6 py-3">Croquis</th>
         <th scope="col" class="px-6 py-3">Titulo</th>
@@ -43,17 +50,20 @@
     <tbody>
         @foreach ($documentos as $documento)
         <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800">
+@can('documentos.ver')
         <td class="px-6 py-2 font-medium text-gray-900 dark:text-white">{{$documento->id}}</td>
-        <td class="px-6 py-2 text-cyan-500 dark:text-gray-300">{{$documento->carnet}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->croquis}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->titulo}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->contrato}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->libreta}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_funcion}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_memo}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_inicial}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_recurrente}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_otro}}</td>
+@endcan
+        <td class="px-6 py-2 text-cyan-500 dark:text-gray-300">{{$documento->carnet ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->croquis ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->titulo ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->contrato ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->libreta ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_funcion ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_memo ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_inicial ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_recurrente ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$documento->img_otro ? '✅  Archivo Cargado' : '❌  Archivo NO cargado'}}</td>
+
         <td class="px-6 py-2">
 @can('documentos.mostrar')
 

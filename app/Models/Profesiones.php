@@ -15,10 +15,14 @@ class Profesiones extends Model
 'titulo2', 'descripcion2','gestion2','instituto2',
 'ciudad_pais2','folio_g2',
 'xp_desde', 'xp_hasta','xp_cargo','xp_nom_empre','motivo',
-'xp_folio'
+'xp_folio', 'user_id'
 ];
     public function datos()
     {
-        return $this->hasMany(\App\Models\Datos::class, 'id', 'id_profesiones');
+        return $this->hasMany(Datos::class, 'id_profesiones');
     }
+    public function user()
+{
+    return $this->belongsTo(User::class,'id', 'user_id');
+}
 }

@@ -26,7 +26,9 @@
   <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
     <thead class="text-xs text-blue-200 uppercase bg-gray-50 dark:bg-gray-700 dark:text-tex">
       <tr>
+@can('datos.ver')
         <th scope="col" class="px-6 py-3">ID</th>
+@endcan
         <th scope="col" class="px-6 py-3">Fotografia</th>
         <th scope="col" class="px-6 py-3">Especialidad</th>
         <th scope="col" class="px-6 py-3">Nombres y apellidos</th>
@@ -38,7 +40,9 @@
     <tbody>
         @foreach ($datos as $dato)
         <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800">
+@can('datos.ver')
         <td class="px-6 py-2 font-medium text-gray-900 dark:text-white">{{$dato->id}}</td>
+@endcan
         <td class="px-6 py-2 text-cyan-500 dark:text-gray-300">{{$dato->foto}}</td>
         <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$dato->especialidad}}</td>
         <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$dato->nombres}} {{$dato->apellido_pat}} {{$dato->apellido_mat}}</td>
@@ -58,7 +62,7 @@
 @endcan
 
 @can('datos.ver')
-            <button wire:click="delete({{$dato->id}})" wire:confirm=" Estas seguro de borrar este producto" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-red-600">
+            <button wire:click="delete({{$dato->id}})" wire:confirm=" Estas seguro de borrar esta informacion" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-red-600">
             Borrar
           </button>
 @endcan

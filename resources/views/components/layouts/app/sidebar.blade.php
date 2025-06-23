@@ -12,16 +12,17 @@
             </a>
 
             <flux:navlist variant="outline">
-                <flux:navlist.group :heading="__('Platform')" class="grid">
-                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Dashboard') }}</flux:navlist.item>
+                <flux:navlist.group :heading="__('Plataforma del sistema')" class="grid">
+                <flux:navlist.item icon="home" :href="route('dashboard')" :current="request()->routeIs('dashboard')" wire:navigate>{{ __('Pagina de inicio') }}</flux:navlist.item>
                 @if(auth()->user()->can("user.mostrar")||
                     auth()->user()->can("user.crear")||
                     auth()->user()->can("user.editar")||
                     auth()->user()->can("user.ver"))
                 <flux:navlist.item icon="user" :href="route('users.index')" :current="request()->routeIs('Usuarios')" wire:navigate>{{ __('Cuenta en el sistema') }}</flux:navlist.item>
-                @endif
+
                 <flux:navlist.item icon="calendar" :href="route('asistencias.index')" :current="request()->routeIs('Asistencia')" wire:navigate>{{ __('Asistencias del personal') }}</flux:navlist.item>
                 <flux:navlist.item icon="list-bullet " :href="route('eventos.index')" :current="request()->routeIs('Eventos')" wire:navigate>{{ __('Eventos') }}</flux:navlist.item>
+                @endif
                 <flux:navlist.item icon="file" :href="route('documentos.index')" :current="request()->routeIs('Documentos')" wire:navigate>{{ __('Documentos') }}</flux:navlist.item>
                 <flux:navlist.item icon="currency-dollar" :href="route('finansas.index')" :current="request()->routeIs('Finansas')" wire:navigate>{{ __('Informacion financiera') }}</flux:navlist.item>
                 <flux:navlist.item icon="users" :href="route('familiares.index')" :current="request()->routeIs('Familiares')" wire:navigate>{{ __('Informacion familiar') }}</flux:navlist.item>
@@ -32,6 +33,7 @@
                     auth()->user()->can("roles.editar")||
                     auth()->user()->can("roles.ver"))
                 <flux:navlist.item icon="link-slash" :href="route('roles.index')" :current="request()->routeIs('Roles')" wire:navigate>{{ __('Roles en el sistema') }}</flux:navlt.item>
+                <flux:navlist.item icon="upload" :href="route('huellas.index')" :current="request()->routeIs('Registros')" wire:navigate>{{ __('Registro de ingresos') }}</flux:navlt.item>
                 @endif
                 </flux:navlist.group>
             </flux:navlist>
@@ -79,7 +81,7 @@
                     <flux:menu.separator />
 
                     <flux:menu.radio.group>
-                        <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Settings') }}</flux:menu.item>
+                        <flux:menu.item :href="route('settings.profile')" icon="cog" wire:navigate>{{ __('Ajustes') }}</flux:menu.item>
                     </flux:menu.radio.group>
 
                     <flux:menu.separator />
@@ -87,7 +89,7 @@
                     <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
                         <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full">
-                            {{ __('Log Out') }}
+                            {{ __('Cerrar sesion') }}
                         </flux:menu.item>
                     </form>
                 </flux:menu>
@@ -137,7 +139,7 @@
                     <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
                         <flux:menu.item as="button" type="submit" icon="arrow-right-start-on-rectangle" class="w-full">
-                            {{ __('Log Out') }}
+                            {{ __('Cerrar sesion') }}
                         </flux:menu.item>
                     </form>
                 </flux:menu>

@@ -17,45 +17,40 @@
 </div>
 @endsession
 
-@can('asistencias.crear')
-        <a href="{{ route("asistencias.create")}}" class="cursor-pointer px-3 py-2 text-xs font-medium text-white bg-green-400">
-            Crear Reporte de asistencias
-        </a>
-@endcan
-    <div class="overflow-x-auto mt-4">
-  <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-    <thead class="text-xs text-blue-200 uppercase bg-gray-50 dark:bg-gray-700 dark:text-tex">
-      <tr>
-        <th scope="col" class="px-6 py-3">ID</th>
-        <th scope="col" class="px-6 py-3">Nombre</th>
-        <th scope="col" class="px-6 py-3">Detalle</th>
-        <th scope="col" class="px-6 py-3">Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-        @foreach ($asistencias as $asistencia)
-        <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800">
-        <td class="px-6 py-2 font-medium text-gray-900 dark:text-white">{{$asistencia->id}}</td>
-        <td class="px-6 py-2 text-cyan-500 dark:text-gray-300">{{$asistencia->nombre}}</td>
-        <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$asistencia->detalle}}</td>
-        <td class="px-6 py-2">
-@can('asistencias.mostrar')
-            <a href="{{route('asistencias.show', $asistencia->id)}}" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-gray-500">
-            Mostrar
-          </a>
-@endcan
+@<div class="grid grid-cols-7 gap-2 text-center">
+    <div class="font-bold">Lun</div>
+    <div class="font-bold">Mar</div>
+    <div class="font-bold">Mié</div>
+    <div class="font-bold">Jue</div>
+    <div class="font-bold">Vie</div>
+    <div class="font-bold text-red-500">Sáb</div>
+    <div class="font-bold text-red-500">Dom</div>
 
-@can('asistencias.editar')
-          <a href="{{route('asistencias.edit', $asistencia->id)}}" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-blue-500">
-            Editar
-          </a>
-@endcan
+    @php
+        $primerDia = $inicio->copy()->startOfMonth()->dayOfWeekIso;
+        for ($i = 1; $i < $primerDia; $i++) echo '<div></div>';
+    @endphp
 
-@can('asistencias.ver')
+    @foreach ($calendario as $dia)
+        <div class="
+            p-2 rounded shadow
+            @if($dia['estado'] == 'Presente') bg-green-200
+            @elseif($dia['estado'] == 'Permiso') bg-yellow-300
+            @elseif($dia['estado'] == 'Vacaciones') bg-blue-200
+            @elseif($dia['estado'] == 'Baja médica') bg-red-300
+            @elseif($dia['estado'] == 'Fin de semana') bg-gray-300
+            @else bg-white
+            @endif
+        ">
+            <div class="font-bold">{{ $dia['dia'] }}</div>
+            <div class="text-xs">{{ $dia['estado'] }}</div>
+        </div>
+    @endforeach
+</div>
+
             <button wire:click="delete({{$asistencia->id}})" wire:confirm=" Estas seguro de borrar este producto" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-red-600">
             Borrar
           </button>
-@endcan
         @endforeach
         </td>
       </tr>

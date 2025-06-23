@@ -13,7 +13,7 @@ class User extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory, Notifiable,HasRoles;
-
+public $users = [];
     /**
      * The attributes that are mass assignable.
      *
@@ -23,6 +23,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'fingerprint_id',
     ];
 
     /**
@@ -58,4 +59,39 @@ class User extends Authenticatable
             ->map(fn (string $name) => Str::of($name)->substr(0, 1))
             ->implode('');
     }
+    public function registros()
+    {
+    return $this->hasMany(Registros::class);
+    }
+    public function huellas()
+    {
+    return $this->hasMany(Huellas::class);
+    }
+public function documentos()
+{
+    return $this->hasOne(Documentos::class);
+}
+public function asistencias()
+{
+    return $this->hasOne(Asistencias::class);
+}
+public function eventos()
+{
+    return $this->hasOne(Eventos::class);
+}
+public function finansas()
+{
+    return $this->hasOne(Finansas::class);
+}
+public function familiares()
+{
+    return $this->hasOne(Familiares::class);
+}
+public function profesiones()
+{
+    return $this->hasOne(Profesiones::class);
+}
+
+
+
 }

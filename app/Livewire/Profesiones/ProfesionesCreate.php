@@ -3,6 +3,7 @@
 namespace App\Livewire\Profesiones;
 
 use App\Models\Profesiones;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class ProfesionesCreate extends Component
@@ -17,11 +18,18 @@ class ProfesionesCreate extends Component
     $xp_nom_empre,$motivo,$xp_folio;
     public function render()
     {
+        $query = Profesiones::query();
+
+    if (!Auth::user()->hasRole('admin')) {
+        $query->where('user_id', Auth::id());
+    }
+
+    $finansas = $query->get();
         return view('livewire.profesiones.profesiones-create');
     }
     public function guardar() {
     $this->validate([
-    "profesion"=>"required",//segundo name hace referencia a el seeder
+    "profesion"=>"required",
     "cargo"=>"required",
     "grado_aca"=>"required",
     "descripcion"=>"required",
@@ -31,6 +39,7 @@ class ProfesionesCreate extends Component
 
     ]);
     $documento= Profesiones::create([
+    'user_id' => Auth::id(),
     "profesion"=>$this->profesion, //segundo nombre es la variable a la que se le asigna el valor
     "cargo"=>$this->cargo,
     "grado_aca"=>$this->grado_aca,
@@ -39,7 +48,7 @@ class ProfesionesCreate extends Component
     "instituto"=>$this->instituto,
     "ciudad_pais"=>$this->ciudad_pais,
     "folio_g"=>$this->folio_g,
-    
+
     "titulo1"=>$this->titulo1,
     "descripcion1"=>$this->descripcion1,
     "gestion1"=>$this->gestion1,

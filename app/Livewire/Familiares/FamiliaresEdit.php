@@ -3,14 +3,20 @@
 namespace App\Livewire\Familiares;
 
 use App\Models\Familiares;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class FamiliaresEdit extends Component
 {
     public $familiar, $nom_par,$dir_par,$nom_hij,$nom_hij1,$nom_hij2,
     $nom_pad,$nom_mad,$dir_pad;
-    
+
     public function mount($id){
+        $finansa = Familiares::findOrFail($id);
+
+    if (!Auth::user()->hasRole('admin') && $finansa->user_id !== Auth::id()) {
+        abort(403, 'No tienes permiso para ver esta información');
+    }
         $this-> familiar = Familiares::find($id);
         $this-> nom_par= $this->familiar->nom_par;
         $this-> dir_par= $this->familiar->dir_par;

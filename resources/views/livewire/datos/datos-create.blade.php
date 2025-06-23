@@ -16,8 +16,14 @@
             {{-- *** CAMBIO IMPORTANTE: wire:submit.prevent *** --}}
             <form wire:submit.prevent="guardar" class="mt-6 space-y-6">
 
-                <flux:input wire:model.defer="foto" type="text" label="Fotografia" placeholder="Añade tu fotografia espacio obligatorio" />
-                @error('foto') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                <flux:input id="fotoFile" wire:model="fotoFile" type="file" label="Fotografia" />
+                @error('fotoFile') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+                @if ($fotoFile)
+                    <div class="mt-4">
+                        <p class="text-gray-600">Previsualización:</p>
+                        <img src="{{ $fotoFile->temporaryUrl() }}" class="h-32 rounded border border-gray-300 mt-2">
+                    </div>
+                @endif
 
                 <flux:input wire:model.defer="grado" type="text" label="Grado" placeholder="Añade tu grado dentro la institucion espacio obligatorio" />
                 @error('grado') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
@@ -95,77 +101,10 @@
                     @error('celular_emer') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
                 </div>
 
-                {{-- Campos para las IDs foráneas --}}
-                <div class="flex flex-col">
-                    <label for="id_asistencias" class="text-sm font-medium text-gray-300">{{ __('Numero de asistencia') }}</label>
-                    <input type="text"
-                           wire:model.defer="id_asistencias" {{-- Agregado .defer --}}
-                           id="id_asistencias"
-                           placeholder="Ingrese el ID de asistencia"
-                           class="mt-1 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    @error('id_asistencias')
-                        <span class="mt-1 text-sm text-red-400">{{ $message }}</span>
-                    @enderror
-                </div>
-                <div class="flex flex-col">
-                    <label for="id_eventos" class="text-sm font-medium text-gray-300">{{ __('Numero de evento') }}</label>
-                    <input type="text"
-                           wire:model.defer="id_eventos" {{-- Agregado .defer --}}
-                           id="id_eventos"
-                           placeholder="Ingrese el ID de evento"
-                           class="mt-1 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    @error('id_eventos')
-                        <span class="mt-1 text-sm text-red-400">{{ $message }}</span>
-                    @enderror
-                </div>
-                <div class="flex flex-col">
-                    <label for="id_documentos" class="text-sm font-medium text-gray-300">{{ __('Numero de documentos') }}</label>
-                    <input type="text"
-                           wire:model.defer="id_documentos" {{-- Agregado .defer --}}
-                           id="id_documentos"
-                           placeholder="Ingrese el ID de documento"
-                           class="mt-1 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    @error('id_documentos')
-                        <span class="mt-1 text-sm text-red-400">{{ $message }}</span>
-                    @enderror
-                </div>
-                <div class="flex flex-col">
-                    <label for="id_finansas" class="text-sm font-medium text-gray-300">{{ __('Numero de finanzas') }}</label>
-                    <input type="text"
-                           wire:model.defer="id_finansas" {{-- Agregado .defer --}}
-                           id="id_finansas"
-                           placeholder="Ingrese el ID de finanza"
-                           class="mt-1 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    @error('id_finansas')
-                        <span class="mt-1 text-sm text-red-400">{{ $message }}</span>
-                    @enderror
-                </div>
-                <div class="flex flex-col">
-                    {{-- *** CAMBIO IMPORTANTE: Corregir "id_familares" a "id_familiares" *** --}}
-                    <label for="id_familiares" class="text-sm font-medium text-gray-300">{{ __('Numero de id familia') }}</label>
-                    <input type="text"
-                           wire:model.defer="id_familiares" {{-- Agregado .defer --}}
-                           id="id_familiares"
-                           placeholder="Ingrese el ID de familiar"
-                           class="mt-1 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    @error('id_familiares')
-                        <span class="mt-1 text-sm text-red-400">{{ $message }}</span>
-                    @enderror
-                </div>
-                <div class="flex flex-col">
-                    <label for="id_profesiones" class="text-sm font-medium text-gray-300">{{ __('Numero de profesiones') }}</label>
-                    <input type="text"
-                           wire:model.defer="id_profesiones" {{-- Agregado .defer --}}
-                           id="id_profesiones"
-                           placeholder="Ingrese el ID de profesión"
-                           class="mt-1 px-4 py-2 bg-gray-700 text-white border border-gray-600 rounded-md focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                    @error('id_profesiones')
-                        <span class="mt-1 text-sm text-red-400">{{ $message }}</span>
-                    @enderror
-                </div>
+
 
                 {{-- *** CAMBIO IMPORTANTE: Usar un botón HTML normal para probar el submit *** --}}
-                <button type="guardar" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Guardar</button>
+                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Guardar</button>
 
                 {{-- Mensajes de sesión --}}
                 @if (session()->has('success'))

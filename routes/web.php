@@ -24,6 +24,9 @@ use App\Livewire\Finansas\FinansasCreate;
 use App\Livewire\Finansas\FinansasEdit;
 use App\Livewire\Finansas\FinansasIndex;
 use App\Livewire\Finansas\FinansasShow;
+use App\Livewire\Huellas\HuellasCreate;
+use App\Livewire\Huellas\HuellasEdit;
+use App\Livewire\Huellas\RegistrosIndex;
 use App\Livewire\Profesiones\ProfesionesCreate;
 use App\Livewire\Profesiones\ProfesionesEdit;
 use App\Livewire\Profesiones\ProfesionesIndex;
@@ -38,6 +41,9 @@ use App\Livewire\User\UserIndex;
 use App\Livewire\User\UserShow;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
+/*
+use App\Livewire\Registros\RegistrosCreate;
+use App\Livewire\Registros\RegistrosIndex;*/
 
 Route::get('/', function () {
     return view('welcome');
@@ -94,6 +100,16 @@ Route::middleware(['auth'])->group(function () {
     route::get("roles/nuevo",RolesCreate::class)->name("roles.create")->middleware("permission:roles.crear");
     Route::get("roles/{id}/editar", RolesEdit::class)->name("roles.edit")->middleware("permission:roles.editar");
     Route::get("roles/{id}/mostrar", RolesShow::class)->name("roles.show")->middleware("permission:roles.mostrar");
+
+    /*Route::get('registros', RegistrosIndex::class)->name( 'registros.index')->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver");
+    Route::get('registrar/asignar_huella_digital', RegistrosCreate::class)->name( 'registros.create');*/
+
+    //Route::get("registrar",RegistrarIndex::class)->name("registros.index")->middleware("permission:roles.mostrar");
+    Route::get('huellas', RegistrosIndex::class)->name('huellas.index');
+    Route::get('huellas/registrar', HuellasCreate::class)->name('huellas.create');
+// Usamos route-model binding para pasar el modelo Huellas automáticamente al componente
+    Route::get('huellas/{huella}/editar', HuellasEdit::class)->name('huellas.edit');
+
 
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');

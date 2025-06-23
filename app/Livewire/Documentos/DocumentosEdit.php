@@ -3,6 +3,7 @@
 namespace App\Livewire\Documentos;
 
 use App\Models\Documentos;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class DocumentosEdit extends Component
@@ -11,6 +12,11 @@ class DocumentosEdit extends Component
     $img_funcion,$img_memo,$img_inicial,$img_recurrente,
     $img_otro;
     public function mount($id){
+        $documento = Documentos::find($id);
+
+    if (!Auth::user()->hasRole('admin') && $documento->user_id !== Auth::id()) {
+        abort(403, 'No tienes permiso para ver esta información');
+    }
         $this-> documento = Documentos::find($id);
         $this-> carnet= $this->documento->carnet;
         $this-> croquis= $this->documento->croquis;

@@ -27,7 +27,9 @@
   <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
     <thead class="text-xs text-blue-200 uppercase bg-gray-50 dark:bg-gray-700 dark:text-tex">
       <tr>
+@can('finansas.ver')
         <th scope="col" class="px-6 py-3">ID</th>
+@endcan
         <th scope="col" class="px-6 py-3">Institucion bancaria</th>
         <th scope="col" class="px-6 py-3">Numero de cuenta</th>
         <th scope="col" class="px-6 py-3">Acciones</th>
@@ -36,7 +38,9 @@
     <tbody>
         @foreach ($finansas as $finansa)
         <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800">
+@can('finansas.ver')
         <td class="px-6 py-2 font-medium text-gray-900 dark:text-white">{{$finansa->id}}</td>
+@endcan
         <td class="px-6 py-2 text-cyan-500 dark:text-gray-300">{{$finansa->institucion}}</td>
         <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">{{$finansa->cuenta}}</td>
         <td class="px-6 py-2">

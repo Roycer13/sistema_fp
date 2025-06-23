@@ -5,6 +5,9 @@
     <flux:separator variant="subtle" />
     @vite('/resources/css/app.css')
      @vite(['/resources/css/app.css', '/resources/js/app.js'])
+     @livewireStyles
+@livewireScripts
+
     </div>
 
     <div>
@@ -14,21 +17,69 @@
         </a>
 
         <div class="w-150">
-            <form wire:submit="guardar" class="mt-6 space-y-6">
-                <flux:input wire:model="carnet" type="text" label="Carnet" placeholder="Añade tu Cedula de identidad" />
-                <flux:input wire:model="croquis" type="text" label="Croquis" placeholder="Añade el detalle" />
-                <flux:input wire:model="titulo" type="text" label="Titulo" placeholder="Añade el detalle" />
-                <flux:input wire:model="contrato" type="text" label="Contrato" placeholder="Añade el detalle" />
-                <flux:input wire:model="libreta" type="text" label="Libreta" placeholder="Añade el detalle" />
-                <flux:input wire:model="img_funcion" type="text" label="Funcion" placeholder="Añade el detalle" />
-                <flux:input wire:model="img_memo" type="text" label="Memorandums" placeholder="Añade el detalle" />
-                <flux:input wire:model="img_inicial" type="text" label="Memorandums inicial" placeholder="Añade el detalle" />
-                <flux:input wire:model="img_recurrente" type="text" label="Memorandums recurrente" placeholder="Añade el detalle" />
-                <flux:input wire:model="img_otro" type="text" label="Otro(s)" placeholder="Añade el detalle" />
-                
-                <flux:button type="guardar" variant="primary">Guardar</flux:button>
+            <form wire:submit.prevent="guardar" enctype="multipart/form-data">
 
-            </form>
+    <div class="form-group my-3">
+
+        <flux:input id="carnetFile" wire:model="carnetFile" type="file" wire:model="carnetFile" label="Carnet (PDF Requerido):"/>
+        @error('carnetFile') <span class="text-red-500">{{ $message }}</span> @enderror
+
+    </div>
+
+    <div class="form-group my-3">
+        <flux:input id="tituloFile" wire:model="tituloFile" type="file" wire:model="tituloFile" label="Título (PDF/DOC Requerido):"/>
+        @error('tituloFile') <span class="text-red-500">{{ $message }}</span>@enderror
+        <div wire:loading wire:target="tituloFile">Subiendo título...</div>
+    </div>
+
+    <div class="form-group my-3">
+        <flux:input id="contratoFile" wire:model="contratoFile" type="file" wire:model="contratoFile" label="Contrato (PDF/DOC Opcional):"/>
+        @error('contratoFile') <span class="text-red-500">{{ $message }}</span>@enderror
+        <div wire:loading wire:target="contratoFile">Subiendo contrato...</div>
+    </div>
+
+    <div class="form-group my-3">
+        <flux:input id="libretaFile" wire:model="libretaFile" type="file" wire:model="libretaFile" label="Libreta (PDF/Imagen Opcional):"/>
+        @error('libretaFile') <span class="text-red-500">{{ $message }}</span> @enderror
+        <div wire:loading wire:target="libretaFile">Subiendo libreta...</div>
+    </div>
+
+    <div class="form-group my-3">
+        <flux:input id="croquisFile" wire:model="croquisFile" type="file" wire:model="croquisFile" label="Croquis (PDF/Imagen Requerido):"/>
+        @error('croquisFile') <span class="text-red-500">{{ $message }}</span>@enderror
+        <div wire:loading wire:target="croquisFile">Subiendo croquis...</div>
+    </div>
+
+    {{-- Campos para imágenes --}}
+    <div class="form-group my-3">
+        <flux:input id="imgFuncionFile" wire:model="imgFuncionFile" type="file" wire:model="imgFuncionFile" label="Documento de Funcion:"/>
+        @error('imgFuncionFile') <span class="text-red-500">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="form-group my-3">
+        <flux:input id="imgMemoFile" wire:model="imgMemoFile" type="file" wire:model="imgMemoFile" label="Memorandums (PDF Requerido):"/>
+        @error('imgMemoFile') <span class="text-red-500">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="form-group my-3">
+        <flux:input id="imgInicialFile" wire:model="imgInicialFile" type="file" wire:model="imgInicialFile" label="Memorandums iniciales (PDF Requerido):"/>
+        @error('imgInicialFile') <span class="text-red-500">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="form-group my-3">
+        <flux:input id="imgRecurrenteFile" wire:model="imgRecurrenteFile" type="file" wire:model="imgRecurrenteFile" label="Memorandums recurrentes (PDF Opcional):"/>
+        @error('imgRecurrenteFile') <span class="text-red-500">{{ $message }}</span>
+        @enderror
+    </div>
+    <div class="form-group my-3">
+        <flux:input id="imgOtroFile" wire:model="imgOtroFile" type="file" wire:model="imgOtroFile" label="Otras Documentos (Opcional):"/>
+        @error('imgOtroFile') <span class="text-red-500">{{ $message }}</span>
+        @enderror
+    </div>
+
+                <flux:button type="guardar" variant="primary">Guardar Documentos</flux:button>
+
+</form>
         </div>
 
     </div>

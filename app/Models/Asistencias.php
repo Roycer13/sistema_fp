@@ -6,5 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Spatie\Permission\Traits\HasRoles;
 class Asistencias extends Model
 {
-    //
+    public function user()
+{
+    return $this->belongsTo(User::class,'id', 'user_id');
+}
 }

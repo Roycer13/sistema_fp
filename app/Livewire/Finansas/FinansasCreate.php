@@ -3,6 +3,7 @@
 namespace App\Livewire\Finansas;
 
 use App\Models\Finansas;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Component;
 
 class FinansasCreate extends Component
@@ -18,8 +19,9 @@ class FinansasCreate extends Component
     "cuenta"=>"required",
     ]);
     $documento= Finansas::create([
-    "institucion"=>$this->institucion, 
+    "institucion"=>$this->institucion,
     "cuenta"=>$this->cuenta,
+    'user_id' => Auth::id(),
     ]);
     return to_route("finansas.index")->with("success","nueva informacion ha sido añadido");
 }
