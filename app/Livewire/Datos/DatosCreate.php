@@ -2,105 +2,142 @@
 
 namespace App\Livewire\Datos;
 
-use App\Models\Datos;
 use Livewire\Component;
-use Illuminate\Support\Facades\Auth;
 use Livewire\WithFileUploads;
+use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
+use Illuminate\Support\Facades\Auth;
+
+use App\Models\Datos;
+use App\Services\ExpedienteAggregateService;
 
 class DatosCreate extends Component
 {
     use WithFileUploads;
+    public ?TemporaryUploadedFile $fotoFile = null;
 
-    // --- Propiedades para el formulario ---
-    // Usaremos un solo nombre de propiedad para el archivo de la foto
-    public $fotoFile;
+    // Campos principales
+    public ?string $grado = null, $especialidad = null, $nombres = null, $apellido_pat = null,
+        $apellido_mat = null, $fecha_nac = null, $provincia = null, $canton = null, $departamento = null,
+        $fecha_egres = null, $inst_egres = null, $carnet = null, $carnet_mil = null, $seguro = null,
+        $tipo_sangre = null, $alergias = null, $estado_civil = null, $apellido_casada = null,
+        $domicilio = null, $celular = null, $email = null, $contacto_emer = null, $celular_emer = null;
 
-    // Propiedades para los campos de texto
-    public $grado, $especialidad, $nombres, $apellido_pat, $apellido_mat,
-           $fecha_nac, $provincia, $canton, $departamento, $fecha_egres,
-           $inst_egres, $carnet, $carnet_mil, $seguro, $tipo_sangre,
-           $alergias, $estado_civil, $apellido_casada, $domicilio,
-           $celular, $email, $contacto_emer, $celular_emer;
+    // FKs opcionales (si ya existen registros relacionados)
+    public ?int $id_documentos = null, $id_finansas = null, $id_familiares = null,
+        $id_profesiones = null, $id_asistencias = null, $id_eventos = null;
 
-    // No necesitas propiedades públicas para los IDs si los vas a obtener justo antes de guardar
+    // -------- Modal de resultado --------
+    public bool $modalOpen = false;
+    public int $percent = 0;
+    /** @var array<int, array{label:string, items:array<int,string>, percent?:int}> */
+    public array $missingBySection = [];
+    public string $modalMessage = '';
 
     public function render()
     {
-        return view('livewire.datos.datos-create');
+        $datos = Datos::find(Auth::id());
+        return view('livewire.datos.datos-create',compact('datos'));
+
     }
 
     public function guardar()
-    {
-    $this->user_id = Auth::id(); // Asignar user_id actual
-
-     $user = Auth::user()->load([
-        'documentos',
-        'finansas',
-        'familiares',
-        'profesiones',
-        'asistencias',
-        'eventos'
+{
+    // Validación básica
+    $this->validate([
+        'nombres' => 'required|string|max:255',
+        'apellido_pat' => 'required|string|max:255',
+        'fotoFile' => 'nullable|image|max:2048',
     ]);
 
-    // Obtener TODOS los IDs requeridos
-    $this->id_documentos = optional($user->documentos)->id;
-    $this->id_finansas = optional($user->finansas)->id;
-    $this->id_familiares = optional($user->familiares)->id;
+    $user = Auth::user();
+
+    // Obtener IDs opcionales
+    $this->id_documentos  = optional($user->documentos)->id;
+    $this->id_finansas    = optional($user->finansas)->id;
+    $this->id_familiares  = optional($user->familiares)->id;
     $this->id_profesiones = optional($user->profesiones)->id;
-    $this->id_asistencias = optional($user->asistencias)->id; // Nuevo
-    $this->id_eventos = optional($user->eventos)->id; // Nuevo
+    $this->id_asistencias = optional($user->asistencias)->id;
+    $this->id_eventos     = optional($user->eventos)->id;
 
+    // Guardar foto
+    $fotoPath = null;
+    if ($this->fotoFile instanceof TemporaryUploadedFile) {
+        $nombre = time().'_foto.'.$this->fotoFile->getClientOriginalExtension();
+        $fotoPath = $this->fotoFile->storeAs('datos_uploads/fotos', $nombre, 'public');
 
-        // --- Guardado de Archivos ---
-        $fotoPath = null;
-        if ($this->fotoFile) {
-            $nombre = time() . '_foto.' . $this->fotoFile->extension();
-            // La ruta devuelta por storeAs se guardará en la base de datos
-            $fotoPath = $this->fotoFile->storeAs('datos_uploads/fotos', $nombre, 'public');
+    }
+
+    $payload = [
+        "user_id"         => $user->id,
+        "foto"            => $fotoPath,
+        "grado"           => $this->grado,
+        "especialidad"    => $this->especialidad,
+        "nombres"         => $this->nombres,
+        "apellido_pat"    => $this->apellido_pat,
+        "apellido_mat"    => $this->apellido_mat,
+        "fecha_nac"       => $this->fecha_nac,
+        "provincia"       => $this->provincia,
+        "canton"          => $this->canton,
+        "departamento"    => $this->departamento,
+        "fecha_egres"     => $this->fecha_egres,
+        "inst_egres"      => $this->inst_egres,
+        "carnet"          => $this->carnet,
+        "carnet_mil"      => $this->carnet_mil,
+        "seguro"          => $this->seguro,
+        "tipo_sangre"     => $this->tipo_sangre,
+        "alergias"        => $this->alergias,
+        "estado_civil"    => $this->estado_civil,
+        "apellido_casada" => $this->apellido_casada,
+        "domicilio"       => $this->domicilio,
+        "celular"         => $this->celular,
+        "email"           => $this->email,
+        "contacto_emer"   => $this->contacto_emer,
+        "celular_emer"    => $this->celular_emer,
+        "id_documentos"   => $this->id_documentos,
+        "id_finansas"     => $this->id_finansas,
+        "id_familiares"   => $this->id_familiares,
+        "id_profesiones"  => $this->id_profesiones,
+        "id_asistencias"  => $this->id_asistencias,
+        "id_eventos"      => $this->id_eventos,
+    ];
+
+    try {
+        $datos = Datos::create($payload);
+
+        // Construir el reporte
+        $built = app(ExpedienteAggregateService::class)->build($datos);
+
+        $this->percent = $built['overall']['percent'];
+        $this->missingBySection = [];
+
+        foreach ($built['sections'] as $sec) {
+            if (!empty($sec['missing'])) {
+                $this->missingBySection[] = [
+                    'label'   => $sec['label'],
+                    'items'   => array_values($sec['missing']),
+                    'percent' => $sec['percent'] ?? null,
+                ];
+            }
         }
-try {
-        // --- Creación del Registro en la Base de Datos ---
-        Datos::create([
-            "user_id"           => $user->id, // Asignamos el ID del usuario actual
-            "foto"              => $fotoPath, // Guardamos la RUTA del archivo
-            "grado"             => $this->grado,
-            "especialidad"      => $this->especialidad,
-            "nombres"           => $this->nombres,
-            "apellido_pat"      => $this->apellido_pat,
-            "apellido_mat"      => $this->apellido_mat,
-            "fecha_nac"         => $this->fecha_nac,
-            "provincia"         => $this->provincia,
-            "canton"            => $this->canton,
-            "departamento"      => $this->departamento,
-            "fecha_egres"       => $this->fecha_egres,
-            "inst_egres"        => $this->inst_egres,
-            "carnet"            => $this->carnet,
-            "carnet_mil"        => $this->carnet_mil,
-            "seguro"            => $this->seguro,
-            "tipo_sangre"       => $this->tipo_sangre,
-            "alergias"          => $this->alergias,
-            "estado_civil"      => $this->estado_civil,
-            "apellido_casada"   => $this->apellido_casada,
-            "domicilio"         => $this->domicilio,
-            "celular"           => $this->celular,
-            "email"             => $this->email,
-            "contacto_emer"     => $this->contacto_emer,
-            "celular_emer"      => $this->celular_emer,
-            // Asignamos los IDs obtenidos de los modelos relacionados
-            "id_documentos" => $this->id_documentos,
-            "id_finansas" => $this->id_finansas,
-            "id_familiares" => $this->id_familiares,
-            "id_profesiones" => $this->id_profesiones,
-            "id_asistencias" => null, // Nuevo
-            "id_eventos" => null, // Nuevo
-            "user_id" => $this->user_id, // Asignar usuario
-        ]);
-    }catch (\Exception $e) {
-    session()->flash('error', 'Error: '. $e->getMessage());
+
+        $this->modalMessage = $this->percent >= 100
+            ? 'Está todo lleno, muchas gracias.'
+            : 'Tiene esta información pendiente por llenar:';
+
+        $this->modalOpen = true;
+
+    } catch (\Throwable $e) {
+        // MOSTRAR EL ERROR REAL
+        session()->flash('error', 'Error al guardar: '.$e->getMessage());
+
+        // También loguear el error completo
     return;
     }
-        session()->flash('message', '✅ Tu información se ha añadido correctamente');
-        // Usa to_route() que ya tienes, es la forma moderna en Laravel 9+
-        return to_route("datos.index");
+}
+
+    public function rememberAndGoIndex()
+    {
+        session()->flash('ok', '¡Entendido! Puedes completar luego.');
+        return redirect()->route('datos.index');
     }
 }

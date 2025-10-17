@@ -23,7 +23,11 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('profesiones', function (Blueprint $table) {
-            $table->dropColumn('user_id');
-        });
+        // Primero eliminar la clave foránea
+        $table->dropForeign(['user_id']);
+
+        // Luego eliminar la columna
+        $table->dropColumn('user_id');
+    });
     }
 };

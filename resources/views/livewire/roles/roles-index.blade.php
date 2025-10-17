@@ -1,74 +1,70 @@
-    <div>
-        <div class="relative mb-6 w-full">
-        <flux:heading size="xl" level="1">{{ __('Roles') }}</flux:heading>
-        <flux:subheading size="lg" class="mb-6">{{ __('Almacenamos todos los roles') }}</flux:subheading>
-        <flux:separator variant="subtle" />
-        @vite('/resources/css/app.css')
-        @vite(['/resources/css/app.css', '/resources/js/app.js'])
-        </div>
+<div class="relative min-h-screen bg-gradient-to-br from-blue-900/70 via-gray-700/60 to-gray-400/40 bg-center bg-no-repeat bg-cover" style="background-image: url('/profesiones/fondotam-blanco.png');">
+  <div class="absolute inset-0 bg-gradient-to-br from-yellow-100 via-white to-blue-100/80 backdrop-blur-md z-0"></div>
 
-        <div>
+  <div class="relative z-10 mb-8 w-full max-w-6xl mx-auto bg-white/80 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-200/40">
+    <h1 class="text-4xl font-extrabold text-yellow-600 drop-shadow-lg tracking-wide text-center">Roles</h1>
+    <p class="text-lg text-gray-700 font-semibold text-center mt-2">Almacenamos todos los roles</p>
+    <hr class="mt-4 border-t-2 border-yellow-200 w-1/2 mx-auto">
+  </div>
+
+  <div class="relative z-10 max-w-6xl mx-auto">
     @session('success')
-    <div class="flex items-center p-2 mb-4 text-sm text-green-800 border border-green-300 rounded-lg bg-green-50 dark:bg-gray-800 dark:text-green-400 dark:border-green-800" role="alert">
-        <svg class="flex-shrink-0 w-5 h-5 mr-2 text-green-700 dark:text-green-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-        <span class="font-medium">{{ $value }}</span>
+    <div class="flex items-center p-4 mb-6 text-gray-900 border-l-4 border-yellow-500 bg-yellow-50/90 rounded shadow">
+      <svg class="w-6 h-6 mr-3 text-yellow-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg>
+      <span class="font-semibold">✔️ {{ $value }}</span>
     </div>
     @endsession
+
     @can('roles.crear')
-                <a href="{{ route("roles.create")}}" class="cursor-pointer px-3 py-2 text-xs font-medium text-white bg-green-400">
-                Crear Rol
-            </a>
-           @endcan
-        <div class="overflow-x-auto mt-4">
-    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400">
-        <thead class="text-xs text-blue-200 uppercase bg-gray-50 dark:bg-gray-700 dark:text-tex">
-        <tr>
-            <th scope="col" class="px-6 py-3">ID</th>
-            <th scope="col" class="px-6 py-3">Nombre</th>
-            <th scope="col" class="px-6 py-3">Permisos</th>
-            <th scope="col" class="px-6 py-3">Acciones</th>
-        </tr>
+    @endcan
+
+    <a href="{{ route('roles.create') }}" class="mb-6 inline-block px-6 py-2 rounded-xl bg-gradient-to-r from-yellow-400/90 to-yellow-600/90 text-gray-900 font-bold shadow-lg hover:from-yellow-500 hover:to-yellow-700 transition border border-yellow-200/40 backdrop-blur">
+      ➕ Crear Rol
+    </a>
+
+    <div class="overflow-x-auto rounded-2xl shadow-2xl bg-white/80 backdrop-blur-lg border border-gray-200/40">
+      <table class="w-full text-sm text-left text-gray-900">
+        <thead class="text-xs uppercase bg-gradient-to-r from-blue-900/80 to-gray-400/60 text-yellow-200">
+          <tr>
+            <th class="px-6 py-3">ID</th>
+            <th class="px-6 py-3">Nombre</th>
+            <th class="px-6 py-3">Permisos</th>
+            <th class="px-6 py-3">Acciones</th>
+          </tr>
         </thead>
         <tbody>
-            @foreach ($roles as $rol)
-            <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800">
-            <td class="px-6 py-2 font-medium text-gray-900 dark:text-white">{{$rol->id}}</td>
-            <td class="mt-3 px-6 py-2 text-cyan-500 dark:text-gray-300">{{$rol->name}}</td>
-            <td class="px-6 py-2 text-cyan-300 dark:text-gray-300">
-                @if ($rol->permissions)
-                    @foreach ($rol->permissions as $permisos)
-                        <flux:badge class="mt-3" color="lime">{{$permisos->name}}</flux:badge>
-                    @endforeach
-                @endif
+          @foreach ($roles as $rol)
+          <tr class="odd:bg-gray-100 even:bg-white hover:bg-yellow-50 transition">
+            <td class="px-6 py-3 font-bold text-blue-900">{{ $rol->id }}</td>
+            <td class="px-6 py-3 text-blue-700 font-semibold">{{ $rol->name }}</td>
+            <td class="px-6 py-3 space-y-1">
+              @foreach ($rol->permissions as $permisos)
+              <span class="inline-block bg-lime-200 text-lime-800 text-xs px-2 py-1 rounded-full shadow-sm mr-1">{{ $permisos->name }}</span>
+              @endforeach
             </td>
-  @can('roles.mostrar')
-            <td class="px-6 py-2">
-                <a href="{{route('roles.show', $rol->id)}}" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-gray-500">
-                Mostrar
-            </a>
-             @endcan
-   @can('roles.editar')
-            <a href="{{route('roles.edit', $rol->id)}}" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-blue-500">
+            <td class="px-6 py-3 flex flex-wrap gap-2">
+
+              <a href="{{ route('roles.show', $rol->id) }}" class="px-3 py-1 rounded-lg bg-blue-900/80 text-yellow-200 hover:bg-blue-900 hover:text-white transition shadow text-xs font-semibold border border-blue-100/30">
+                Ver
+              </a>
+
+
+              <a href="{{ route('roles.edit', $rol->id) }}" class="px-3 py-1 rounded-lg bg-yellow-400/80 text-gray-900 hover:bg-yellow-500 transition shadow text-xs font-semibold border border-yellow-100/30">
                 Editar
-            </a>
- @endcan
+              </a>
 
-@can('roles.ver')
-            <button wire:click="delete({{$rol->id}})" wire:confirm=" Estas seguro de borrar este rol" class="mr-1 cursor-pointer px-3 py-2 text-xs font-medium text-white bg-red-600">
+
+              <button wire:click="delete({{ $rol->id }})" class="px-3 py-1 rounded-lg bg-red-700/80 text-white hover:bg-red-900 transition shadow text-xs font-semibold border border-red-100/30">
                 Borrar
-            </button>
- @endcan
+              </button>
 
-            @endforeach
             </td>
-        </tr>
+          </tr>
+          @endforeach
         </tbody>
-    </table>
+      </table>
     </div>
-
-        </div>
-    </div>
-
-
+  </div>
+</div>

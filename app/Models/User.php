@@ -49,6 +49,12 @@ public $users = [];
         ];
     }
 
+    protected $casts = [
+    'email_verified_at' => 'datetime',
+    'password' => 'hashed',
+    'fecha_expiracion' => 'datetime', // <-- Añade esta línea
+    'temporal' => 'boolean',        // <-- Añade esta también
+];
     /**
      * Get the user's initials
      */

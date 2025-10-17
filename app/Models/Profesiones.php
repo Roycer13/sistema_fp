@@ -21,8 +21,12 @@ class Profesiones extends Model
     {
         return $this->hasMany(Datos::class, 'id_profesiones');
     }
+     public function titulos()
+    {
+        return $this->hasMany(Titulos::class, 'id_profesiones'); // Relación con la tabla titulos
+    }
     public function user()
 {
-    return $this->belongsTo(User::class,'id', 'user_id');
+    return $this->belongsTo(User::class,'user_id', 'id');
 }
 }

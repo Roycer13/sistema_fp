@@ -14,14 +14,14 @@ export default defineConfig({
     ],
     server: {
         host: '0.0.0.0',
-        port: 5173, // o cualquier puerto libre
+        port: 5173,
         strictPort: true,
         hmr: {
-            host: '192.168.1.8', // Tu IP local
-            host: '127.0.0.1', // Tu IP laravel
-
-        cors: true,}
-
+            //host: '192.168.1.10',
+           host: '127.0.0.1',
+           //host: '192.168.1.8',
+        },
+        cors: true,
     },
 });
 

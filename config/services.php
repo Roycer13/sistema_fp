@@ -13,6 +13,11 @@ return [
     | a conventional file to locate the various service credentials.
     |
     */
+    'witai' => [
+    'token'   => env('WITAI_TOKEN'),
+    'version' => env('WITAI_VERSION', '20240304'),
+],
+
 
     'postmark' => [
         'token' => env('POSTMARK_TOKEN'),
@@ -34,5 +39,9 @@ return [
             'channel' => env('SLACK_BOT_USER_DEFAULT_CHANNEL'),
         ],
     ],
+    'groq' => [
+    'api_key' => env('GROQ_API_KEY'),
+    ],
+
 
 ];

@@ -1,120 +1,191 @@
-<div>
-    <div class="relative mb-6 w-full">
-    <flux:heading size="xl" level="1">{{ __('Datos e informacion personal') }}</flux:heading>
-    <flux:subheading size="lg" class="mb-6">{{ __('Añade tu informacion en el formulario') }}</flux:subheading>
-    <flux:separator variant="subtle" />
-    @vite('/resources/css/app.css')
-     @vite(['/resources/css/app.css', '/resources/js/app.js'])
+<div class="relative min-h-screen bg-gray-100 bg-center bg-no-repeat bg-cover" style="background-image: url('/profesiones/fondotam-blanco.png');">
+  <!-- Overlay azul-gris translúcido -->
+  <div class="absolute inset-0 bg-gradient-to-br from-blue-900/70 via-gray-700/60 to-gray-400/40 backdrop-blur-md z-0"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto mt-10 mb-10 bg-white/80 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-200/40">
+    <div class="relative mb-8 w-full text-center">
+      <h1 class="text-3xl font-extrabold text-blue-700">Formulario de Datos Personales</h1>
+      <p class="text-lg text-gray-600 mt-1">Completa tu información personal, editando la información necesaria</p>
+      <hr class="mt-4 border-t-2 border-yellow-200 w-1/2 mx-auto">
     </div>
 
-    <div>
+    <form wire:submit.prevent="guardar" class="space-y-8">
+      @csrf
+      <a href="{{ route('datos.index') }}"
+        class="inline-block px-6 py-2 rounded-xl bg-gradient-to-r from-yellow-400/90 to-yellow-600/90 text-gray-900 font-bold shadow-lg hover:from-yellow-500 hover:to-yellow-700 hover:scale-105 transition-all border border-yellow-200/40 backdrop-blur">
+        Retornar a la anterior pagina
+      </a>
+      <!-- Foto -->
+      <div class="flex justify-center">
+        @if ($newFoto)
+          <img src="{{ $newFoto->temporaryUrl() }}" class="h-32 w-28 object-cover border border-gray-300 rounded shadow">
+        @elseif ($datos->foto)
+          <img src="{{ asset('storage/' . $datos->foto) }}" class="h-32 w-28 object-cover border border-gray-300 rounded shadow">
+        @else
+          <div class="h-32 w-28 flex items-center justify-center text-blue-500 border border-dashed border-blue-300 rounded shadow">FOTO</div>
+        @endif
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700">Subir nueva fotografía</label>
+        <input type="file" wire:model="newFoto" accept="image/*" class="mt-1 block w-full text-sm text-gray-900 border border-gray-300 rounded cursor-pointer">
+        @error('newFoto') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+      </div>
 
-        <a href="{{ route("datos.index")}}" class="cursor-pointer px-3 py-2 text-xs font-medium text-white bg-green-400">
-            Volver
-        </a>
-
-        <div class="w-150">
-            <form wire:submit.prevent="guardar" class="mt-6 space-y-6">
-
-                <flux:input id="fotoFile" wire:model="fotoFile" type="file" label="Fotografia" />
-                @error('fotoFile') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                @if ($fotoFile)
-                    <div class="mt-4">
-                        <p class="text-gray-600">Previsualización:</p>
-                        <img src="{{ $fotoFile->temporaryUrl() }}" class="h-32 rounded border border-gray-300 mt-2">
-                    </div>
-                @endif
-
-                <flux:input wire:model.defer="grado" type="text" label="Grado" placeholder="Añade tu grado dentro la institucion espacio obligatorio" />
-                @error('grado') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="especialidad" type="text" label="Especialidad" placeholder="Añade tu especialidad dentro la institucion espacio obligatorio" />
-                @error('especialidad') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="nombres" type="text" label="Nombre(s)" placeholder="Añade tu(s) nombre(s) espacio obligatorio" />
-                @error('nombres') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="apellido_pat" type="text" label="Apellido Paterno" placeholder="Añade tu apellido espacio obligatorio" />
-                @error('apellido_pat') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="apellido_mat" type="text" label="Apellido Materno" placeholder="Añade tu apellido espacio obligatorio" />
-                @error('apellido_mat') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="fecha_nac" type="date" label="Fecha de nacimiento" placeholder="espacio obligatorio" />
-                @error('fecha_nac') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="provincia" type="text" label="Provincia" placeholder="Añade el lugar espacio obligatorio" />
-                @error('provincia') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="canton" type="text" label="Canton" placeholder="Añade el lugar espacio obligatorio" />
-                @error('canton') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <flux:input wire:model.defer="departamento" type="text" label="Departamento" placeholder="Añade el lugar espacio obligatorio" />
-                @error('departamento') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                <div class="form-group">
-                    <label for="">Informacion de documentos</label>
-                    <flux:input wire:model.defer="fecha_egres" type="date" label="Fecha de Egreso" placeholder="Añade en caso de tener "/>
-                    @error('fecha_egres') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="inst_egres" type="text" label="Instituto del que egreso" placeholder="Añade en caso de tener "/>
-                    @error('inst_egres') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="carnet_mil" type="text" label="Carnet Militar" placeholder="Añade tu numero de CI militar" />
-                    @error('carnet_mil') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="carnet" type="text" label="Carnet" placeholder="Añade tu numero de CI espacio obligatorio" />
-                    @error('carnet') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <label for="">Informacion para sanidad</label>
-                    <flux:input wire:model.defer="seguro" type="text" label="Numero de seguro" placeholder="Añade tu numero de seguro espacio obligatorio" />
-                    @error('seguro') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="tipo_sangre" type="text" label="Tipo de sangre" placeholder="Añade tu tipo de sangre espacio obligatorio" />
-                    @error('tipo_sangre') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="alergias" type="text" label="Alergias" placeholder="Añade en caso de tener espacio obligatorio" />
-                    @error('alergias') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-                <div class="form-group">
-                    <label for="">Informacion extra personal</label>
-                    <flux:input wire:model.defer="estado_civil" type="text" label="Estado Civil" placeholder="Añade tu estado civil espacio obligatorio"/>
-                    @error('estado_civil') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="apellido_casada" type="text" label="Apellido de casada" placeholder="Añade en caso de tener "/>
-                    @error('apellido_casada') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="domicilio" type="text" label="Domicilio actual" placeholder="Añade la direccion de tu domicilio actual espacio obligatorio" />
-                    @error('domicilio') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="celular" type="text" label="Celular actual" placeholder="Añade tu numero de celular espacio obligatorio" />
-                    @error('celular') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="email" type="email" label="Email" placeholder="Añade tu correo electronico espacio obligatorio" />
-                    @error('email') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <label for="">Contactos de emergencia</label>
-                    <flux:input wire:model.defer="contacto_emer" type="text" label="Nombre de contacto emergencia" placeholder="Añade el nombre de tu contacto de emergencia" />
-                    @error('contacto_emer') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-
-                    <flux:input wire:model.defer="celular_emer" type="text" label="Numero de contacto de emergencia" placeholder="Añade el numero de contacto de emergencia" />
-                    @error('celular_emer') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-
-                <button type="submit" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">Guardar</button>
-
-                @if (session()->has('success'))
-                    <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mt-4">
-                        {{ session('success') }}
-                    </div>
-                @endif
-                @if (session()->has('error'))
-                    <div class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded relative mt-4">
-                        {{ session('error') }}
-                    </div>
-                @endif
-            </form>
+      <!-- 1. Profesión -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">1. PROFESIÓN</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Profesión y Especialidad</label>
+            <input type="text" wire:model="especialidad" class="mt-1 block w-full border border-gray-300 rounded shadow-sm text-shadow-gray-950 text-sm">
+            @error('especialidad') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Cargo Institucional</label>
+            <input type="text" wire:model="grado" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+            @error('grado') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
+          </div>
         </div>
+      </div>
 
-    </div>
+      <!-- 2. Datos Personales -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">2. DATOS PERSONALES</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Nombres</label>
+            <input type="text" wire:model="nombres" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Apellido Paterno</label>
+            <input type="text" wire:model="apellido_pat" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Apellido Materno</label>
+            <input type="text" wire:model="apellido_mat" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Fecha de Nacimiento</label>
+            <input type="date" wire:model="fecha_nac" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Lugar de Nacimiento -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">3. LUGAR DE NACIMIENTO</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Provincia</label>
+            <input type="text" wire:model="provincia" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Cantón</label>
+            <input type="text" wire:model="canton" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Departamento</label>
+            <input type="text" wire:model="departamento" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+      <!-- 4. Datos Generales -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">4. DATOS GENERALES</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Fecha de Egreso (militares)</label>
+            <input type="date" wire:model="fecha_egres" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Instituto de Egreso (militares)</label>
+            <input type="text" wire:model="inst_egres" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Carnet Militar (militares)</label>
+            <input type="text" wire:model="carnet_mil" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Carnet de Identidad</label>
+            <input type="text" wire:model="carnet" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 5. Sanidad -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">5. SANIDAD</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+            <label class="block text-sm font-semibold text-gray-700">N° de Seguro</label>
+            <input type="text" wire:model="seguro" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Tipo de Sangre</label>
+            <input type="text" wire:model="tipo_sangre" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Alergias</label>
+            <input type="text" wire:model="alergias" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Estado Civil -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">6. ESTADO CIVIL</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Estado Civil</label>
+            <input type="text" wire:model="estado_civil" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Apellido Casada</label>
+            <input type="text" wire:model="apellido_casada" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Datos de Contacto -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">7. DATOS DE CONTACTO</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Domicilio</label>
+            <input type="text" wire:model="domicilio" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Celular</label>
+            <input type="text" wire:model="celular" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Email</label>
+            <input type="email" wire:model="email" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. Contacto de Emergencia -->
+      <div class="p-6 border-2 border-yellow-300 bg-yellow-50/40 rounded-xl shadow-inner">
+        <h2 class="text-lg font-bold text-blue-900 mb-4 tracking-wide">8. CONTACTO DE EMERGENCIA</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Nombre del Contacto</label>
+            <input type="text" wire:model="contacto_emer" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-gray-700">Celular del Contacto</label>
+            <input type="text" wire:model="celular_emer" class="mt-1 block w-full border border-gray-300 rounded shadow-sm">
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="mt-4 px-8 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold rounded shadow">
+          Guardar Cambios
+        </button>
+      </div>
+    </form>
+  </div>
 </div>

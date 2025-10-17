@@ -6,10 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Datos extends Model
 {
-    // Asegúrate de que tu tabla se llame 'datos'.
-    // Si se llama diferente, añade: protected $table = 'nombre_de_la_tabla';
-
-    // El array fillable está bien, solo asegúrate que 'user_id' esté presente.
     protected $fillable = [
         'foto', 'grado', 'especialidad', 'nombres', 'apellido_pat',
         'apellido_mat', 'fecha_nac', 'provincia',
@@ -18,11 +14,11 @@ class Datos extends Model
         'seguro', 'tipo_sangre', 'alergias', 'estado_civil',
         'apellido_casada', 'domicilio',
         'celular', 'email', 'contacto_emer', 'celular_emer',
-        'id_asistencias', // Corregir nombre
+        'id_asistencias',
         'id_eventos',
         'id_documentos',
         'id_finansas',
-        'id_familiares', // Corregir escritura (de 'id_familares' a 'id_familiares')
+        'id_familiares',
         'id_profesiones',
         'user_id'
     ];

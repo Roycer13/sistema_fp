@@ -12,8 +12,12 @@ class Familiares extends Model
     {
         return $this->hasMany(Datos::class, 'id_familiares');
     }
+    public function hijos()
+    {
+        return $this->hasMany(Hijos::class, 'id_familiares'); // Relación con la tabla hijos
+    }
     public function user()
 {
-    return $this->belongsTo(User::class,'id', 'user_id');
+    return $this->belongsTo(User::class,'user_id', 'id');
 }
 }

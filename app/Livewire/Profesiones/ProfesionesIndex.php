@@ -17,7 +17,8 @@ class ProfesionesIndex extends Component
     if (!Auth::user()->hasRole('admin')) {
         $query->where('user_id', Auth::id());
     }
-    $profesiones = $query->get();
+   $profesiones = $query->with('user')->get();
+
 
         return view('livewire.profesiones.profesiones-index',compact('profesiones'));
     }

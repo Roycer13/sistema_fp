@@ -10,15 +10,19 @@ class DocumentosIndex extends Component
 {
     public function render()
     {
-        $documentos = Documentos::get();
+        // Inicializamos la consulta de Documentos
         $query = Documentos::query();
 
-    if (!Auth::user()->hasRole('admin')) {
-        $query->where('user_id', Auth::id());
-    }
+        // Filtrar si el usuario no es admin
+        if (!Auth::user()->hasRole('admin')) {
+            // Si no es admin, solo obtener los documentos del usuario autenticado
+            $query->where('user_id', Auth::id());
+        }
 
-    $documentos = $query->get();
+        // Cargar los documentos con la relación 'user' (para obtener el nombre del usuario)
+        $documentos = $query->with('user')->get();
 
+        // Pasar los datos a la vista
         return view('livewire.documentos.documentos-index', compact('documentos'));
 
     }

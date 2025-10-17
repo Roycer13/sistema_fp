@@ -1,61 +1,68 @@
-<div>
-    <div class="relative mb-6 w-full">
-    <flux:heading size="xl" level="1">{{ __('Llenar informacion academica') }}</flux:heading>
-    <flux:subheading size="lg" class="mb-6">{{ __('Añade la informacion academica y otros cursos en el formulario') }}</flux:subheading>
-    <flux:separator variant="subtle" />
-    @vite('/resources/css/app.css')
-     @vite(['/resources/css/app.css', '/resources/js/app.js'])
+<div class="relative min-h-screen bg-gradient-to-br from-yellow-100 via-white to-blue-100 p-6">
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-900/70 via-gray-700/60 to-gray-400/40 backdrop-blur-md z-0"></div>
+
+    <div class="relative z-10 max-w-3xl mx-auto mt-10 mb-10 bg-white/80 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-200/40">
+        <div class="mb-8 w-full text-center">
+        <h1 class="text-3xl font-extrabold text-blue-800 drop-shadow">Formulario Académico y Laboral</h1>
+        <p class="text-lg text-gray-700 mt-2 font-medium">Completa la información académica, títulos adicionales y experiencia laboral</p>
+        <hr class="mt-4 border-t-2 border-yellow-300 w-1/2 mx-auto">
     </div>
 
-    <div>
-
-        <a href="{{ route("profesiones.index")}}" class="cursor-pointer px-3 py-2 text-xs font-medium text-white bg-green-400">
-            Volver
-
-        </a>
-
-        <div class="w-150">
-            <form wire:submit="guardar" class="mt-6 space-y-6">
-                <flux:input wire:model="profesion" type="text" label="Profesion" placeholder="Añade tu profesion espacio obligatorio" />
-                <flux:input wire:model="cargo" type="text" label="Cargo" placeholder="Añade tu cargo espacio obligatorio" />
-                <flux:input wire:model="grado_aca" type="text" label="Grado academico" placeholder="Añade grado academico espacio obligatorio" />
-                <flux:input wire:model="descripcion" type="text" label="Descripcion" placeholder="Añade su descripcion espacio obligatorio" />
-                <flux:input wire:model="gestion" type="date" label="Fecha realizada" placeholder="Añade la fecha espacio obligatorio" />
-                <flux:input wire:model="instituto" type="text" label="Instituto" placeholder="Añade el instituto donde se realizo espacio obligatorio" />
-                <flux:input wire:model="ciudad_pais" type="text" label="Ciudad/Pais" placeholder="Añade el lugar donde se realizo espacio obligatorio" />
-                <flux:input wire:model="folio_g" type="text" label="Numero de Folio" placeholder="Añade el numero de folio" />
-                <div class="form-group">
-                    <label for="">Otros titulos academicos</label>
-                    <flux:input wire:model="titulo1" type="text" label="Titulo" placeholder="Añade en caso de tener "/>
-                    <flux:input wire:model="descripcion1" type="text" label="Descripcion" placeholder="Añade en caso de tener "/>
-                    <flux:input wire:model="gestion1" type="date" label="Fecha realizada" placeholder="Añade en caso de tener" />
-                    <flux:input wire:model="instituto1" type="text" label="Instituto" placeholder="Añade en caso de tener" />
-                    <flux:input wire:model="ciudad_pais1" type="text" label="Ciudad/Pais" placeholder="Añade en caso de tener" />
-                    <flux:input wire:model="folio_g1" type="text" label="Numero de Folio" placeholder="Añade en caso de tener" />
-                </div>
-                <div class="form-group">
-                    <label for="">Otros titulos academicos</label>
-                    <flux:input wire:model="titulo2" type="text" label="Titulo" placeholder="Añade en caso de tener "/>
-                    <flux:input wire:model="descripcion2" type="text" label="Descripcion" placeholder="Añade en caso de tener "/>
-                    <flux:input wire:model="gestion2" type="date" label="Fecha de realizacion" placeholder="Añade en caso de tener" />
-                    <flux:input wire:model="instituto2" type="text" label="Instituto" placeholder="Añade en caso de tener" />
-                    <flux:input wire:model="ciudad_pais2" type="text" label="Ciudad/Pais" placeholder="Añade en caso de tener" />
-                    <flux:input wire:model="folio_g2" type="text" label="Numero de Folio" placeholder="Añade en caso de tener" />
-                </div>
-                <div class="form-group">
-                    <label for="">Experiencias laborales</label>
-                {{-- realizar otra clase para este formulario --}}
-                <flux:input wire:model="xp_desde" type="date" label="Desde cuando" placeholder="Añade en caso de tener "/>
-                <flux:input wire:model="xp_hasta" type="date" label="Hasta cuando" placeholder="Añade en caso de tener "/>
-                <flux:input wire:model="xp_cargo" type="text" label="Anterior cargo" placeholder="Añade en caso de tener" />
-                <flux:input wire:model="xp_nom_empre" type="text" label="Nombre de la empresa" placeholder="Añade en caso de tener" />
-                <flux:input wire:model="motivo" type="text" label="motivo de salida" placeholder="Añade en caso de tener" />
-                <flux:input wire:model="xp_folio" type="text" label="Numero de Folio" placeholder="Añade en caso de tener" />
-              </div>
-                <flux:button type="guardar" variant="primary">Guardar</flux:button>
-
-            </form>
+    <div class="max-w-5xl mx-auto bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl p-8 border border-gray-200/60">
+        <div class="flex justify-end mb-6">
+            <a href="{{ route('profesiones.index') }}" class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg font-semibold shadow">
+                ⬅ Volver
+            </a>
         </div>
 
+        <form wire:submit.prevent="guardar" class="space-y-10">
+
+            {{-- SECCIÓN PRINCIPAL --}}
+            <div class="border border-yellow-300 bg-yellow-50/40 p-6 rounded-xl shadow-inner">
+                <h2 class="text-xl font-bold text-blue-900 mb-4">Información Académica Principal</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <flux:input wire:model="profesion" type="text" label="Profesión" placeholder="Ej: Ingeniero en Sistemas" />
+                    <flux:input wire:model="cargo" type="text" label="Cargo" placeholder="Ej: Asesor del area..." />
+                    <flux:input wire:model="grado_aca" type="text" label="Grado Académico" placeholder="Licenciatura / Maestría" />
+                    <flux:input wire:model="descripcion" type="text" label="Descripción" placeholder="Descripción breve del título" />
+                    <flux:input wire:model="gestion" type="date" label="Fecha de realización" />
+                    <flux:input wire:model="instituto" type="text" label="Instituto" placeholder="Nombre del instituto" />
+                    <flux:input wire:model="ciudad_pais" type="text" label="Ciudad / País" placeholder="Ej: La Paz, Bolivia" />
+                    <flux:input wire:model="folio_g" type="text" label="Número de Folio" placeholder="Folio correspondiente" />
+                </div>
+            </div>
+
+            {{-- TÍTULOS ADICIONALES --}}
+            @for ($i = 1; $i <= 2; $i++)
+                <div class="border border-blue-300 bg-blue-50/40 p-6 rounded-xl shadow-inner">
+                    <h2 class="text-xl font-bold text-blue-900 mb-4">Otro Título Académico {{ $i }}</h2>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                        <flux:input wire:model="titulo{{ $i }}" type="text" label="Título" placeholder="Ej: Diplomado en Gestión Pública" />
+                        <flux:input wire:model="descripcion{{ $i }}" type="text" label="Descripción" placeholder="Breve descripción" />
+                        <flux:input wire:model="gestion{{ $i }}" type="date" label="Fecha de realización" />
+                        <flux:input wire:model="instituto{{ $i }}" type="text" label="Instituto" placeholder="Nombre del instituto" />
+                        <flux:input wire:model="ciudad_pais{{ $i }}" type="text" label="Ciudad / País" placeholder="Ej: Cochabamba, Bolivia" />
+                        <flux:input wire:model="folio_g{{ $i }}" type="text" label="Número de Folio" placeholder="Número de registro" />
+                    </div>
+                </div>
+            @endfor
+
+            {{-- EXPERIENCIA LABORAL --}}
+            <div class="border border-gray-300 bg-gray-50/60 p-6 rounded-xl shadow-inner">
+                <h2 class="text-xl font-bold text-blue-900 mb-4">Experiencia Laboral</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <flux:input wire:model="xp_desde" type="date" label="Desde" />
+                    <flux:input wire:model="xp_hasta" type="date" label="Hasta" />
+                    <flux:input wire:model="xp_cargo" type="text" label="Cargo anterior" placeholder="Ej: Jefe de Proyectos" />
+                    <flux:input wire:model="xp_nom_empre" type="text" label="Empresa" placeholder="Nombre de la empresa" />
+                    <flux:input wire:model="motivo" type="text" label="Motivo de salida" placeholder="Razón de finalización del contrato" />
+                    <flux:input wire:model="xp_folio" type="text" label="Número de Folio" placeholder="Folio correspondiente" />
+                </div>
+            </div>
+
+ <div class="flex justify-center mt-10">
+                <flux:button type="submit" variant="primary">Añade tu Información</flux:button>
+            </div>
+        </form>
     </div>
 </div>

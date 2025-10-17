@@ -20,18 +20,13 @@ new #[Layout('components.layouts.auth')] class extends Component {
 
     public bool $remember = false;
 
-    /**
-     * Handle an incoming authentication request.
-     */
     public function login(): void
     {
         $this->validate();
-
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt(['email' => $this->email, 'password' => $this->password], $this->remember)) {
             RateLimiter::hit($this->throttleKey());
-
             throw ValidationException::withMessages([
                 'email' => __('auth.failed'),
             ]);
@@ -43,9 +38,6 @@ new #[Layout('components.layouts.auth')] class extends Component {
         $this->redirectIntended(default: route('dashboard', absolute: false), navigate: true);
     }
 
-    /**
-     * Ensure the authentication request is not rate limited.
-     */
     protected function ensureIsNotRateLimited(): void
     {
         if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
@@ -64,57 +56,65 @@ new #[Layout('components.layouts.auth')] class extends Component {
         ]);
     }
 
-    /**
-     * Get the authentication rate limiting throttle key.
-     */
     protected function throttleKey(): string
     {
-        return Str::transliterate(Str::lower($this->email).'|'.request()->ip());
+        return Str::transliterate(Str::lower($this->email) . '|' . request()->ip());
     }
 }; ?>
 
-<div class="flex flex-col gap-6">
-    <x-auth-header :title="__('Accede con tu cuenta')" :description="__('Ingresa tu cuenta correspondiente')" />
+<div class="flex flex-col gap-8 max-w-md w-full mx-auto bg-white rounded-2xl shadow-xl p-8">
+    <div class="flex flex-col items-center gap-2">
+        <img src="/Logo_TAMep.ico" alt="Logo TAMep" class="w-16 mb-2">
+        <h2 class="text-2xl font-bold text-yellow-600">Accede a tu cuenta</h2>
+        <p class="text-gray-500 text-sm text-center">Ingresa tus credenciales institucionales para continuar.</p>
+    </div>
 
-    <!-- Session Status -->
     <x-auth-session-status class="text-center" :status="session('status')" />
 
-    <form wire:submit="login" class="flex flex-col gap-6">
-        <!-- Email Address -->
-        <flux:input
-            wire:model="email"
-            :label="__('Cuenta de usuario')"
-            type="email"
-            required
-            autofocus
-            autocomplete="email"
-            placeholder="email@example.com"
-        />
+    <form wire:submit.prevent="login" class="flex flex-col gap-6">
+        <!-- Email -->
+        <div>
+            <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+            <input
+                id="email"
+                type="email"
+                wire:model.defer="email"
+                required
+                autofocus
+                autocomplete="email"
+                placeholder="usuario@ejemplo.com"
+                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 text-gray-800 placeholder-gray-400" />
+            @error('email') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+        </div>
 
         <!-- Password -->
-        <div class="relative">
-            <flux:input
-                wire:model="password"
-                :label="__('Contraseña')"
+        <div>
+            <label for="password" class="block text-sm font-medium text-gray-700">Contraseña</label>
+            <input
+                id="password"
                 type="password"
+                wire:model.defer="password"
                 required
                 autocomplete="current-password"
-                :placeholder="__('Password')"
-                viewable
-            />
+                placeholder="Contraseña"
+                class="mt-1 block w-full rounded-lg border-gray-300 shadow-sm focus:border-yellow-500 focus:ring-yellow-500 text-gray-800 placeholder-gray-400" />
+            @error('password') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
 
             @if (Route::has('password.request'))
-                <flux:link class="absolute end-0 top-0 text-sm" :href="route('password.request')" wire:navigate>
-                    {{ __('¿olvidaste tu contraseña?') }}
-                </flux:link>
+            <a href="{{ route('password.request') }}" class="block text-sm text-yellow-600 hover:underline mt-2 text-right">
+                ¿Olvidaste tu contraseña?
+            </a>
             @endif
         </div>
 
         <!-- Remember Me -->
-        <flux:checkbox wire:model="remember" :label="__('Recuerdame')" />
-
-        <div class="flex items-center justify-end">
-            <flux:button variant="primary" type="submit" class="w-full">{{ __('Iniciat sesion') }}</flux:button>
+        <div class="flex items-center">
+            <input id="remember" type="checkbox" wire:model="remember" class="rounded border-gray-300 text-yellow-600 shadow-sm focus:ring-yellow-500">
+            <label for="remember" class="ml-2 block text-sm text-gray-700">Recuérdame</label>
         </div>
+
+        <button type="submit" class="w-full bg-yellow-500 hover:bg-yellow-400 text-white font-bold rounded-lg py-3 transition-all">
+            Iniciar sesión
+        </button>
     </form>
 </div>

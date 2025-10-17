@@ -13,8 +13,12 @@ class Documentos extends Model
     {
         return $this->hasMany(\App\Models\Datos::class,  'id_documentos');
     }
+    public function documentosTitulos()
+    {
+        return $this->hasMany(DocumentosTitulos::class, 'id_documentos'); // Relación con la tabla documentos_titulos
+    }
     public function user()
 {
-    return $this->belongsTo(User::class, 'user_id');
+    return $this->belongsTo(User::class, 'user_id', 'id');
 }
 }

@@ -12,10 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('asistencias', function (Blueprint $table) {
-            $table->date('fecha_asistencia')->nullable()->after('user_id');
-            $table->date('hora_entrada')->nullable();
-            $table->date('hora_salida')->nullable();
-            $table->date('observacion')->nullable();
+    $table->timestamp('registrado_a')->nullable()->after('user_id'); // Hora exacta del evento
+    $table->enum('tipo', ['ingreso', 'salida']); // Tipo de marcación
+    $table->string('punto_acceso')->nullable(); // Ej. 'Entrada Principal'
 
         });
     }
@@ -26,7 +25,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('asistencias', function (Blueprint $table) {
-            $table->dropColumn(['fecha_asistencia', 'hora_entrada', 'hora_salida', 'observacion']);
+            $table->dropColumn(['registrado_a', 'tipo', 'punto_acceso']);
         });
     }
 };

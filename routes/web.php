@@ -1,5 +1,6 @@
 <?php
 
+use App\Livewire\ChatBot;
 use App\Livewire\Asistencias\AsistenciasCreate;
 use App\Livewire\Asistencias\AsistenciasEdit;
 use App\Livewire\Asistencias\AsistenciasIndex;
@@ -39,8 +40,18 @@ use App\Livewire\User\UserCreate;
 use App\Livewire\User\UserEdit;
 use App\Livewire\User\UserIndex;
 use App\Livewire\User\UserShow;
+
+
+use App\Models\Datos;
+use App\Services\ExpedienteAggregateService;
 use Illuminate\Support\Facades\Route;
 use Livewire\Volt\Volt;
+use App\Mail\ExpedienteAdminPdfMail;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Mail;
+use App\Http\Controllers\CvController;
+use App\Livewire\Chat\WitChat;
+
 /*
 use App\Livewire\Registros\RegistrosCreate;
 use App\Livewire\Registros\RegistrosIndex;*/
@@ -96,10 +107,22 @@ Route::middleware(['auth'])->group(function () {
     Route::get("profesional/{id}/editar", ProfesionesEdit::class)->name("profesiones.edit")->middleware("permission:profesiones.editar");
     Route::get("profesional/{id}/mostrar", ProfesionesShow::class)->name("profesiones.show")->middleware("permission:profesiones.mostrar");
 
-    route::get("roles",RolesIndex::class)->name("roles.index")->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver");
-    route::get("roles/nuevo",RolesCreate::class)->name("roles.create")->middleware("permission:roles.crear");
-    Route::get("roles/{id}/editar", RolesEdit::class)->name("roles.edit")->middleware("permission:roles.editar");
-    Route::get("roles/{id}/mostrar", RolesShow::class)->name("roles.show")->middleware("permission:roles.mostrar");
+    route::get("roles",RolesIndex::class)->name("roles.index")
+    //->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver")
+    ;
+    route::get("roles/nuevo",RolesCreate::class)->name("roles.create")
+    //->middleware("permission:roles.crear")
+    ;
+    Route::get("roles/{id}/editar", RolesEdit::class)->name("roles.edit");
+    //->middleware("permission:roles.editar");
+    Route::get("roles/{id}/mostrar", RolesShow::class)->name("roles.show");
+    //->middleware("permission:roles.mostrar");
+
+    Route::get('/chatbot', ChatBot::class)
+    ->name('chatbot')
+->middleware("permission:user.mostrar|user.crear|user.editar|user.ver");
+
+    Route::get('/pelicano', WitChat::class)->name('chat.wit')->middleware("permission:user.mostrar|user.crear|user.editar|user.ver");
 
     /*Route::get('registros', RegistrosIndex::class)->name( 'registros.index')->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver");
     Route::get('registrar/asignar_huella_digital', RegistrosCreate::class)->name( 'registros.create');*/
@@ -110,6 +133,35 @@ Route::middleware(['auth'])->group(function () {
 // Usamos route-model binding para pasar el modelo Huellas automáticamente al componente
     Route::get('huellas/{huella}/editar', HuellasEdit::class)->name('huellas.edit');
 
+
+    Route::get('/debug/send-admin/{datos}', function (Datos $datos) {
+    // Construir el agregado (mismo servicio del modal)
+    $built = app(ExpedienteAggregateService::class)->build($datos);
+
+    // Renderizar el mismo Blade del reporte
+    $pdfBinary = Pdf::loadView('reports.expediente', [
+        'datos'    => $datos,
+        'sections' => $built['sections'],
+        'overall'  => $built['overall'],
+    ])->setPaper('a4','portrait')->output();
+
+    $percent = $built['overall']['percent'];
+
+    // Determinar destinatario (admin)
+    $to = config('mail.admin_address'); // o busca por rol si ya lo tienes
+    if (!$to) abort(500, 'Configura MAIL_ADMIN_ADDRESS en .env');
+
+    // ENVÍO SIN COLAS (sin ->queue)
+    Mail::to($to)->send(new ExpedienteAdminPdfMail($datos, $percent, $pdfBinary));
+
+    return 'OK: enviado al admin (revisa logs o Mailtrap).';
+})->middleware('auth');
+
+Route::middleware(['auth'])->group(function () {
+    // PDF por datos.id
+    Route::get('/datos/{datos}/cv/pdf', [CvController::class, 'pdfByDatos'])
+        ->name('datos.cv.pdf');
+});
 
     Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');

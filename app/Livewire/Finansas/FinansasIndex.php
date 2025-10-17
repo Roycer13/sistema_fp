@@ -10,16 +10,17 @@ class FinansasIndex extends Component
 {
     public function render()
     {
-        $finansas = Finansas::get();
-        $query = Finansas::query();
+        $query = Finansas::with('user');
 
+    // 2. Aplica el filtro para usuarios no administradores
     if (!Auth::user()->hasRole('admin')) {
         $query->where('user_id', Auth::id());
     }
 
+    // 3. Ejecuta la consulta
     $finansas = $query->get();
 
-        return view('livewire.finansas.finansas-index',compact('finansas'));
+    return view('livewire.finansas.finansas-index', compact('finansas'));
     }
     public function delete($id)
     {
