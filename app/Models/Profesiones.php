@@ -17,6 +17,16 @@ class Profesiones extends Model
 'xp_desde', 'xp_hasta','xp_cargo','xp_nom_empre','motivo',
 'xp_folio', 'user_id'
 ];
+
+public function cursosAereo()
+{
+    return $this->hasMany(CursoAero::class, 'profesiones_id');
+}
+public function cursosOtro() {
+
+    return $this->hasMany(CursoOtro::class, 'profesiones_id');
+}
+
     public function datos()
     {
         return $this->hasMany(Datos::class, 'id_profesiones');

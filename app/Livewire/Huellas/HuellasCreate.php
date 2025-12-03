@@ -2,42 +2,84 @@
 
 namespace App\Livewire\Huellas;
 
-use Livewire\Attributes\Layout;
-use Illuminate\Support\Facades\Http;
-use Livewire\Component;
+use App\Models\Huellas;
 use App\Models\User;
+use Livewire\Component;
+use Illuminate\Support\Facades\Http;
 
 class HuellasCreate extends Component
 {
     public $user_id;
     public $users;
-    public $message;
-    public $scanning = false;
-    public $timeout = false;
+
+    public $mensaje = null;
+    public $paso = 0; // 0–4 pasos del enrolamiento
 
     public function mount()
     {
-        $this->users = User::all();
+        $this->users = User::orderBy('name')->get();
     }
 
-    public function startScan()
+    public function iniciarEnrolamiento()
     {
-        $this->message = null;
-        $this->timeout = false;
-        $this->scanning = true;
-
-        // Enviamos la orden al ESP32
-        $response = Http::timeout(5)->get("http://192.168.1.10/start-enroll", [
-            'user_id' => $this->user_id,
+        $this->validate([
+            'user_id' => 'required|integer|exists:users,id'
         ]);
 
-        if ($response->successful()) {
-            $this->message = "🟢 Escaneo iniciado. Tiene 2 minutos.";
-            // Esperar 2 minutos (client-side en JavaScript)
-        } else {
-            $this->scanning = false;
-            $this->message = "❌ Error al contactar con el ESP32.";
+        $this->mensaje = "📡 Contactando al ESP32…";
+        $this->paso = 1;
+
+        // Registrar previamente en BD (estado preliminar)
+        Huellas::updateOrCreate(
+            ['huellas_id' => $this->user_id],
+            [
+                'user_id' => $this->user_id,
+                'authorized' => false,
+                'finger_label' => null,
+                'template_quality' => null
+            ]
+        );
+
+        // Llamar al ESP32
+        $url = "http://192.168.1.3/start-enroll?user_id=" . $this->user_id;
+
+        try {
+            $resp = Http::timeout(5)->get($url);
+
+            if ($resp->successful()) {
+                $this->mensaje = "🟢 Comenzando registro. Siga las instrucciones del lector.";
+                $this->paso = 2;
+            } else {
+                $this->mensaje = "❌ El lector no respondió.";
+            }
+
+        } catch (\Exception $e) {
+            $this->mensaje = "❌ Error: No se pudo contactar al ESP32.";
         }
+    }
+
+    public function resetProceso()
+{
+    $this->mensaje = null;
+    $this->paso = 0;
+    $this->user_id = null;
+
+    try {
+        Http::timeout(3)->get('http://192.168.1.3/reset-enroll');
+    } catch (\Exception $e) {
+        // opcional: mostrar algo
+    }
+}
+
+    protected $listeners = ['echo:huellas-channel,EstadoHuellaEvent' => 'actualizarEstado'];
+
+    public function actualizarEstado($data)
+    {
+        $this->mensaje = $data['estado'];
+
+        if (str_contains($data['estado'], 'Primer escaneo')) $this->paso = 2;
+        if (str_contains($data['estado'], 'Segundo escaneo')) $this->paso = 3;
+        if (str_contains($data['estado'], 'Huella registrada')) $this->paso = 4;
     }
 
     public function render()

@@ -166,5 +166,7 @@ return [
         App\Providers\VoltServiceProvider::class,
 
     ],
-
+'aliases' => [
+    'Pdf' => Barryvdh\DomPDF\Facade\Pdf::class,
+],
 ];

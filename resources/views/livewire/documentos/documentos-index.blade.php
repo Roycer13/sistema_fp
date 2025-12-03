@@ -59,15 +59,12 @@
           @foreach ($documentos as $documento)
           <tr class="odd:bg-gray-100 even:bg-white hover:bg-yellow-50 transition">
             @can('documentos.ver')
-            <td class="px-6 py-2 font-bold text-blue-900">{{ $documento->id }}</td>
+            <td class="px-6 py-2 font-bold text-blue-900">{{ $documento->user->id }}</td>
             @endcan
 
             <!-- Usuario -->
             <td class="px-6 py-2">
               @if($documento->user)
-            @can('documentos.ver')
-                {{ $documento->user->id }},
-            @endcan
                 {{ $documento->user->name }}
               @else
                 Usuario no encontrado

@@ -23,8 +23,9 @@
                 auth()->user()->can("user.ver"))
                 <flux:navlist.item icon="user" :href="route('users.index')" :current="request()->routeIs('Usuarios')" wire:navigate>{{ __('Cuenta en el sistema') }}</flux:navlist.item>
                 <flux:navlist.item icon="calendar" :href="route('asistencias.index')" :current="request()->routeIs('Asistencia')" wire:navigate>{{ __('Asistencias del personal') }}</flux:navlist.item>
-                <flux:navlist.item icon="list-bullet" :href="route('eventos.index')" :current="request()->routeIs('Eventos')" wire:navigate>{{ __('Eventos') }}</flux:navlist.item>
-                @endif
+{{--
+        <flux:navlist.item icon="list-bullet" :href="route('eventos.index')" :current="request()->routeIs('Eventos')" wire:navigate>{{ __('Eventos') }}</flux:navlist.item>
+                --}}@endif
             <flux:navlist.item icon="inbox" :href="route('chat.wit')" :current="request()->routeIs('chat.wit')" wire:navigate>
                      {{ __('Chatbot') }}
                 </flux:navlist.item>
@@ -39,8 +40,8 @@
                 auth()->user()->can("roles.crear")||
                 auth()->user()->can("roles.editar")||
                 auth()->user()->can("roles.ver"))
-                @endif
                 <flux:navlist.item icon="link-slash" :href="route('roles.index')" :current="request()->routeIs('Roles')" wire:navigate>{{ __('Roles en el sistema') }}</flux:navlist.item>
+                @endif
                 <flux:navlist.item icon="upload" :href="route('huellas.index')" :current="request()->routeIs('Registros')" wire:navigate>{{ __('Registro de ingresos') }}</flux:navlist.item>
             </flux:navlist.group>
         </flux:navlist>

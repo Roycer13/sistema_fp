@@ -8,6 +8,26 @@
       <p class="text-lg text-gray-600 mt-1">Completa tu información personal según formato institucional</p>
       <hr class="mt-4 border-t-2 border-yellow-200 w-1/2 mx-auto">
     </div>
+{{-- Debajo del <div class="relative z-10 max-w-5xl ..."> justo antes del <form> --}}
+<script>
+  document.addEventListener('alpine:init', () => {
+    window.addEventListener('toast', e => {
+      const { type, message } = e.detail;
+      // Aquí muestra tu alerta: SweetAlert/Toastr/tu componente
+      // Ejemplo simple:
+      alert((type === 'error' ? '❌ ' : '✅ ') + message);
+    });
+
+    window.addEventListener('focus-field', e => {
+      const name = e.detail.name;
+      // Busca el primer input con name o wire:model que coincida y haz foco
+      const input = document.querySelector(`[name="${name}"], [wire\\:model][wire\\:model*="${name}"]`);
+      if (input) input.focus();
+    });
+  });
+</script>
+
+
 
     <form wire:submit.prevent="guardar" class="space-y-8">
       @csrf

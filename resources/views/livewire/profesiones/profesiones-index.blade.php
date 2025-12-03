@@ -5,10 +5,10 @@
 
   <div class="relative z-10 mb-8 w-full mx-auto bg-white/70 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-200/40">
     <flux:heading size="xl" level="1" class="text-4xl text-yellow-600 font-extrabold drop-shadow-lg tracking-wide text-center">
-      {{ __('Profesión y nivel académico') }}
+      {{ __('Profesión y grado académico') }}
     </flux:heading>
     <flux:subheading size="lg" class="text-lg text-gray-700 font-semibold drop-shadow text-center mt-2">
-      {{ __('Tabla de títulos y nivel académico') }}
+      {{ __('Tabla de títulos y grado académico') }}
     </flux:subheading>
     <flux:separator variant="subtle" />
     @vite('/resources/css/app.css')
@@ -28,7 +28,15 @@
     @can('profesiones.crear')
     <a href="{{ route('profesiones.create') }}"
       class="inline-block mb-6 px-6 py-2 rounded-xl bg-gradient-to-r from-yellow-400/90 to-yellow-600/90 text-gray-900 font-bold shadow-lg hover:from-yellow-500 hover:to-yellow-700 hover:scale-105 transition-all border border-yellow-200/40 backdrop-blur">
-      Añade tu información
+      Añade tu información principal
+    </a>
+    <a href="{{ route('cursos_aereo.create') }}"
+      class="inline-block mb-6 px-6 py-2 rounded-xl bg-gradient-to-r from-yellow-400/90 to-yellow-600/90 text-gray-900 font-bold shadow-lg hover:from-yellow-500 hover:to-yellow-700 hover:scale-105 transition-all border border-yellow-200/40 backdrop-blur">
+      Añade tus cursos aéronauticos (en caso de tener)
+    </a>
+    <a href="{{ route('cursos_otro.create') }}"
+      class="inline-block mb-6 px-6 py-2 rounded-xl bg-gradient-to-r from-yellow-400/90 to-yellow-600/90 text-gray-900 font-bold shadow-lg hover:from-yellow-500 hover:to-yellow-700 hover:scale-105 transition-all border border-yellow-200/40 backdrop-blur">
+      Añade otros cursos (en caso de tener)
     </a>
     @endcan
 
@@ -58,7 +66,7 @@
             @can('profesiones.ver')
             <td class="px-6 py-3 font-bold text-blue-900">{{ $profesione->id }}</td>
 
-            <td class="px-6 py-3 text-gray-800">
+            <td class="px-6 py-3 text-blue-900">
               @if($profesione->user)
                 {{ $profesione->user->id }},{{ $profesione->user->name }}
               @else

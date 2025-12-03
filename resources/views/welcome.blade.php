@@ -116,6 +116,9 @@
 </head>
 
 <body>
+    @php
+    use Illuminate\Support\Facades\Route;
+@endphp
     <div class="card">
         <img src="/Logo_TAMep.ico" alt="Logo TAMep" class="logo-tam">
         <div class="title-main">Sistema File Personal TAMep</div>
@@ -123,7 +126,6 @@
             Bienvenido al sistema institucional de gestión de archivos del personal.<br>
             Por favor, inicia sesión para continuar.
         </div>
-        @if (Route::has('login'))
         @auth
         <a href="{{ url('/dashboard') }}" class="btn-main" style="display:block;text-align:center;">Ir al Panel Principal</a>
         @else
@@ -132,7 +134,6 @@
         <a href="{{ route('register') }}" class="btn-sec" style="display:block;text-align:center;">Registrarse</a>
         @endif
         @endauth
-        @endif
         <div class="footer">
             &copy; {{ date('Y') }} TAMep. Todos los derechos reservados.
         </div>

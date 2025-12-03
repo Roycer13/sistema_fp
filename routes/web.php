@@ -50,8 +50,20 @@ use App\Mail\ExpedienteAdminPdfMail;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Mail;
 use App\Http\Controllers\CvController;
+
+use App\Livewire\Caero\CaeroCreate;
+use App\Livewire\Caero\CaeroEdit;
+use App\Livewire\Caero\CaeroIndex;
+use App\Livewire\Caero\CaeroShow;
+
 use App\Livewire\Chat\WitChat;
 
+use App\Livewire\Cotro\CotroCreate;
+use App\Livewire\Cotro\CotroEdit;
+use App\Livewire\Cotro\CotroIndex;
+use App\Livewire\Cotro\CotroShow;
+
+use App\Http\Controllers\ReporteAsistenciaController;
 /*
 use App\Livewire\Registros\RegistrosCreate;
 use App\Livewire\Registros\RegistrosIndex;*/
@@ -107,16 +119,12 @@ Route::middleware(['auth'])->group(function () {
     Route::get("profesional/{id}/editar", ProfesionesEdit::class)->name("profesiones.edit")->middleware("permission:profesiones.editar");
     Route::get("profesional/{id}/mostrar", ProfesionesShow::class)->name("profesiones.show")->middleware("permission:profesiones.mostrar");
 
-    route::get("roles",RolesIndex::class)->name("roles.index")
-    //->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver")
+    route::get("roles",RolesIndex::class)->name("roles.index")->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver")
     ;
-    route::get("roles/nuevo",RolesCreate::class)->name("roles.create")
-    //->middleware("permission:roles.crear")
+    route::get("roles/nuevo",RolesCreate::class)->name("roles.create")->middleware("permission:roles.crear")
     ;
-    Route::get("roles/{id}/editar", RolesEdit::class)->name("roles.edit");
-    //->middleware("permission:roles.editar");
-    Route::get("roles/{id}/mostrar", RolesShow::class)->name("roles.show");
-    //->middleware("permission:roles.mostrar");
+    Route::get("roles/{id}/editar", RolesEdit::class)->name("roles.edit")->middleware("permission:roles.editar");
+    Route::get("roles/{id}/mostrar", RolesShow::class)->name("roles.show")->middleware("permission:roles.mostrar");
 
     Route::get('/chatbot', ChatBot::class)
     ->name('chatbot')
@@ -163,9 +171,24 @@ Route::middleware(['auth'])->group(function () {
         ->name('datos.cv.pdf');
 });
 
-    Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
+Route::get('cursos-aereo', CaeroIndex::class)->name('cursos_aereo.index');
+Route::get('cursos-aereo/nuevo', CaeroCreate::class)->name('cursos_aereo.create');
+Route::get('cursos-aereo/{id}/editar', CaeroEdit::class)->whereNumber('id')->name('cursos_aereo.edit');
+Route::get('cursos-aereo/{id}/mostrar', CaeroShow::class)->whereNumber('id')->name('cursos_aereo.show');
+
+Route::get('cursos-otros', CotroIndex::class)->name('cursos_otro.index');
+Route::get('cursos-otros/nuevo', CotroCreate::class)->name('cursos_otro.create');
+Route::get('cursos-otros/{id}/editar', CotroEdit::class)->whereNumber('id')->name('cursos_otro.edit');
+Route::get('cursos-otros/{id}/mostrar', CotroShow::class)->whereNumber('id')->name('cursos_otro.show');
+
+
+   Volt::route('settings/profile', 'settings.profile')->name('settings.profile');
     Volt::route('settings/password', 'settings.password')->name('settings.password');
     Volt::route('settings/appearance', 'settings.appearance')->name('settings.appearance');
+
+
+Route::get('asistencias/reporte/diario', [ReporteAsistenciaController::class, 'descargarDiario'])
+    ->name('asistencias.reporte.diario')->middleware('permission:asistencias.ver');
 });
 
 require __DIR__.'/auth.php';

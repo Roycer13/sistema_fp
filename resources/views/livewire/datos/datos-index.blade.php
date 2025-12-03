@@ -67,7 +67,11 @@
               <a href="#" wire:click.prevent="ordenar('carnet_mil')">
                 Carnet Militar @if ($ordenarPor == 'carnet_mil') <span>{{ $direccionOrden == 'asc' ? '↑' : '↓' }}</span> @endif
               </a>
-            </th>
+              </th>
+             @can('datos.ver')
+            <th class="px-6 py-3">Ultima hora de actualizacion</th>
+            @endcan
+                      </th>
             <th class="px-6 py-3">Acciones</th>
           </tr>
         </thead>
@@ -75,7 +79,7 @@
           @forelse ($datos as $dato)
           <tr class="odd:bg-gray-100 even:bg-white hover:bg-yellow-50 transition">
             @can('datos.ver')
-              <td class="px-6 py-3 font-bold text-blue-900">{{$dato->id}}</td>
+              <td class="px-6 py-3 font-bold text-blue-900">{{$dato->user->id}}</td>
             @endcan
             <td class="px-6 py-3">
               <img src="{{ asset('storage/' . $dato->foto) }}" alt="Foto" class="w-20 h-20 rounded-full shadow border border-gray-200">
@@ -83,6 +87,12 @@
             <td class="px-6 py-3 text-gray-800">{{$dato->especialidad}}</td>
             <td class="px-6 py-3 text-gray-700">{{$dato->apellido_pat}} {{$dato->apellido_mat}} {{$dato->nombres}} </td>
             <td class="px-6 py-3 text-gray-700">{{$dato->carnet_mil ?? 'No aplica'}}</td>
+             @can('datos.ver')
+            <!-- Última modificación -->
+            <td class="px-6 py-2">
+              {{ $dato->updated_at->format('d/m/Y H:i') }}
+            </td>
+            @endcan
             <td class="px-6 py-3 flex flex-wrap gap-2">
               @can('datos.mostrar')
               <a href="{{route('datos.show', $dato->id)}}"

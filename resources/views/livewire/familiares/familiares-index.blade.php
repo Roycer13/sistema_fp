@@ -43,9 +43,6 @@
             @endcan
             <th scope="col" class="px-6 py-3">Nombre de la pareja</th>
             <th scope="col" class="px-6 py-3">Dirección de la pareja</th>
-            <th scope="col" class="px-6 py-3">Nombre del hijo (en caso de tener)</th>
-            <th scope="col" class="px-6 py-3">Nombre del hijo (en caso de tener)</th>
-            <th scope="col" class="px-6 py-3">Nombre del hijo (en caso de tener)</th>
             <th scope="col" class="px-6 py-3">Nombre del padre</th>
             <th scope="col" class="px-6 py-3">Nombre de la madre</th>
             <th scope="col" class="px-6 py-3">Dirección de los Familiares</th>
@@ -59,72 +56,53 @@
           @foreach ($familiares as $familiar)
           <tr class="odd:bg-gray-100 even:bg-white hover:bg-yellow-50 transition">
             @can('familiares.ver')
-            <td class="px-6 py-2 font-bold text-blue-900">{{$familiar->id}}</td>
-
-            <td class="px-6 py-2 text-gray-800">
               @if ($familiar->user)
-                 {{ $familiar->user->id }},{{ $familiar->user->name }}
+            <td class="px-2 py-2 font-bold text-blue-900">{{$familiar->user->id}}</td>
+
+            <td class="px-2 py-2 text-blue-900">
+                {{ $familiar->user->name }}
               @else
-                  Usuario no encontrado
-              @endif
+                 <td class="px-2 py-2 text-blue-900">Id no encontrado</td>
+                 <td class="px-2 py-2 text-blue-900">Usuario no encontrado</td>
             </td>
+              @endif
             @endcan
-            <td class="px-6 py-2 text-gray-700">
+            <td class="px-2 py-2 text-gray-700">
             @if($familiar->nom_par)
                 <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{$familiar->nom_par}}</span>
               @else
-                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente(No tiene)</span>
+                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente (No tiene)</span>
               @endif
             </td>
-              <td class="px-6 py-2 text-gray-700">
+              <td class="px-2 py-2 text-gray-700">
             @if($familiar->dir_par)
                 <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{ $familiar->dir_par }}</span>
               @else
-                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente(No tiene)</span>
+                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente (No tiene)</span>
               @endif
             </td>
-            <td class="px-6 py-2 text-gray-700">
-              @if($familiar->nom_hij)
-                <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{$familiar->nom_hij}}</span>
-              @else
-                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente(No tiene)</span>
-              @endif
-            </td>
-            <td class="px-6 py-2 text-gray-700">
-              @if($familiar->nom_hij1)
-                <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{ $familiar->nom_hij1 }}</span>
-              @else
-                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente(No tiene)</span>
-              @endif
-            </td>
-            <td class="px-6 py-2 text-gray-700">
-              @if($familiar->nom_hij2)
-                <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{$familiar->nom_hij2}}</span>
-              @else
-                <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Actualmente(No tiene)</span>
-              @endif
-            </td>
-            <td class="px-6 py-2 text-gray-700">
+
+            <td class="px-2 py-2 text-gray-700">
               @if($familiar->nom_pad)
                 <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{$familiar->nom_pad}}</span>
               @else
                 <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Sin llenar</span>
               @endif
             </td>
-            <td class="px-6 py-2 text-gray-700">
+            <td class="px-2 py-2 text-gray-700">
               @if($familiar->nom_mad)
                 <span class="inline-flex items-center gap-1 text-green-600 font-semibold">{{$familiar->nom_mad}}</span>
               @else
                 <span class="inline-flex items-center gap-1 text-red-600 font-semibold">Sin llenar</span>
               @endif
             </td>
-            <td class="px-6 py-2 text-gray-700">{{$familiar->dir_pad}}</td>
+            <td class="px-2 py-2 text-gray-700">{{$familiar->dir_pad}}</td>
               @can('familiares.ver')
-            <td class="px-6 py-2 text-gray-600">
+            <td class="px-2 py-2 text-gray-600">
               {{ $familiar->updated_at->format('d/m/Y H:i') }}
             </td>
             @endcan
-            <td class="px-6 py-2 flex flex-wrap gap-2">
+            <td class="px-2 py-2 flex flex-wrap gap-2">
               @can('familiares.mostrar')
               <a href="{{route('familiares.show', $familiar->id)}}"
                 class="px-3 py-1 rounded-lg bg-blue-900/80 text-yellow-200 hover:bg-blue-900 hover:text-white transition-all shadow text-xs font-semibold border border-blue-100/30">

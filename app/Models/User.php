@@ -71,7 +71,7 @@ public $users = [];
     }
     public function huellas()
     {
-    return $this->hasMany(Huellas::class);
+    return $this->hasOne(Huellas::class);
     }
 public function documentos()
 {

@@ -1,42 +1,102 @@
-<div class="max-w-xl mx-auto">
-    <div class="flex justify-between items-center mb-4">
-        <h1 class="text-2xl font-bold text-gray-800">Editando Huella #{{ $huella->huellas_id }}</h1>
-        <a href="{{ route('huellas.index') }}" class="text-sm text-indigo-600 hover:text-indigo-900">← Volver al listado</a>
-    </div>
+<div class="relative min-h-screen bg-gray-100 bg-center bg-no-repeat bg-cover"
+     style="background-image: url('/profesiones/fondotam-blanco.png');">
 
-    <div class="bg-white p-6 rounded-lg shadow-md">
-        <form wire:submit.prevent="updateHuella">
-            <div class="space-y-6">
-                {{-- Asignar Usuario --}}
-                <div>
-                    <label for="user" class="block text-sm font-medium text-gray-700">Asignar a Usuario</label>
-                    <select wire:model="selectedUserId" id="user" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
-                        <option value="">Sin asignar</option>
-                        @foreach ($users as $user)
-                            <option value="{{ $user->id }}">{{ $user->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('selectedUserId') <span class="text-red-500 text-sm mt-1">{{ $message }}</span> @enderror
-                </div>
+    <!-- Overlay -->
+    <div class="absolute inset-0 bg-gradient-to-br from-blue-900/70 via-gray-700/60 to-gray-400/40 backdrop-blur-md z-0"></div>
 
-                {{-- Autorizar Huella --}}
-                <div class="relative flex items-start">
-                    <div class="flex items-center h-5">
-                        <input wire:model="isAuthorized" id="authorized" type="checkbox" class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded">
-                    </div>
-                    <div class="ml-3 text-sm">
-                        <label for="authorized" class="font-medium text-gray-700">Autorizar Acceso</label>
-                        <p class="text-gray-500">Marque esta casilla para permitir que esta huella conceda acceso.</p>
-                    </div>
-                </div>
+    <div class="relative z-10 max-w-3xl mx-auto mt-10 mb-10 bg-white/70 backdrop-blur-lg rounded-2xl shadow-2xl p-8 border border-gray-200/40">
 
-                {{-- Botón Guardar --}}
-                <div class="flex justify-end">
-                    <button type="submit" class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700">
-                        Guardar Cambios
-                    </button>
+        <!-- Encabezado -->
+        <h1 class="text-4xl text-yellow-600 font-extrabold text-center drop-shadow-lg">
+            Editar Huella Registrada
+        </h1>
+        <p class="text-lg text-gray-700 text-center mt-2 font-semibold">
+            Asigna la huella al usuario correspondiente y gestiona su estado.
+        </p>
+
+        <flux:separator variant="subtle" class="my-6" />
+
+        <!-- Formulario -->
+        <form wire:submit.prevent="update">
+
+            <!-- ID del Sensor -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-semibold mb-2">ID del Sensor (AS608)</label>
+                <input type="text" disabled
+                       class="w-full px-4 py-2 border rounded-lg bg-gray-200 text-gray-700 shadow-sm"
+                       value="{{ $huella->huellas_id }}">
+            </div>
+
+            <!-- Usuario Asignado -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-semibold mb-2">Asignar Usuario</label>
+
+                <select wire:model="user_id"
+                        class="w-full px-4 py-2 border border-yellow-500 rounded-lg shadow-sm bg-white focus:ring-yellow-600 focus:border-yellow-600">
+                    <option value="">-- Sin asignar --</option>
+
+                    @foreach($users as $user)
+                        <option value="{{ $user->id }}">
+                            {{ $user->name }} (ID: {{ $user->id }})
+                        </option>
+                    @endforeach
+                </select>
+
+                @error('user_id')
+                <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Etiqueta opcional del dedo -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-semibold mb-2">Etiqueta del dedo (Opcional)</label>
+                <input type="text"
+                       wire:model="finger_label"
+                       class="w-full px-4 py-2 border rounded-lg shadow-sm bg-white focus:ring-yellow-600 focus:border-yellow-600"
+                       placeholder="Ej: Índice derecho">
+            </div>
+
+            <!-- Calidad del template opcional -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-semibold mb-2">Calidad de la Huella (Opcional)</label>
+                <input type="number"
+                       wire:model="template_quality"
+                       class="w-full px-4 py-2 border rounded-lg shadow-sm bg-white focus:ring-yellow-600 focus:border-yellow-600"
+                       placeholder="Ej: 150">
+            </div>
+
+            <!-- Estado -->
+            <div class="mb-5">
+                <label class="block text-gray-700 font-semibold mb-2">Estado</label>
+                <div class="flex items-center gap-4">
+
+                    <label class="flex items-center gap-2">
+                        <input type="radio" wire:model="authorized" value="1">
+                        <span class="text-green-700 font-semibold">Autorizada</span>
+                    </label>
+
+                    <label class="flex items-center gap-2">
+                        <input type="radio" wire:model="authorized" value="0">
+                        <span class="text-red-700 font-semibold">No autorizada</span>
+                    </label>
+
                 </div>
             </div>
+
+            <!-- Botones -->
+            <div class="flex justify-between mt-8">
+                <a href="{{ route('huellas.index') }}"
+                   class="px-6 py-2 rounded-xl bg-red-700/80 text-white font-bold shadow-lg hover:bg-red-900/90 transition-all">
+                    Cancelar
+                </a>
+
+                <button type="submit"
+                        class="px-6 py-2 rounded-xl bg-gradient-to-r from-yellow-400 to-yellow-600 text-gray-900 font-bold shadow-lg hover:scale-105 transition-all border border-yellow-200/40">
+                    Guardar cambios
+                </button>
+            </div>
+
         </form>
     </div>
+
 </div>
