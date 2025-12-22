@@ -58,7 +58,7 @@
                     </div>
 
                      <div>
-                        <label class="block text-sm font-semibold text-blue-900 mb-1">Contrato (PDF/DOC Opcional):</label>
+                        <label class="block text-sm font-semibold text-blue-900 mb-1">Contrato (PDF/DOC Requerido):</label>
                         <input type="file" wire:model="contratoFile" accept=".pdf,.doc,.docx" class="block w-full text-sm text-gray-900 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-900 hover:file:bg-blue-100 transition-all" />
                         @error('contratoFile') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
                     </div>

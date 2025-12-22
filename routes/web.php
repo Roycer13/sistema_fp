@@ -128,9 +128,9 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('/chatbot', ChatBot::class)
     ->name('chatbot')
-->middleware("permission:user.mostrar|user.crear|user.editar|user.ver");
+->middleware("permission:asistencias.crear");
 
-    Route::get('/pelicano', WitChat::class)->name('chat.wit')->middleware("permission:user.mostrar|user.crear|user.editar|user.ver");
+    Route::get('/pelicano', WitChat::class)->name('chat.wit')->middleware("permission:finansas.mostrar|finansas.crear|finansas.editar|finansas.ver");
 
     /*Route::get('registros', RegistrosIndex::class)->name( 'registros.index')->middleware("permission:roles.mostrar|roles.crear|roles.editar|roles.ver");
     Route::get('registrar/asignar_huella_digital', RegistrosCreate::class)->name( 'registros.create');*/

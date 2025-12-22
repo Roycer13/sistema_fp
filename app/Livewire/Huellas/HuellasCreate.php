@@ -41,7 +41,7 @@ class HuellasCreate extends Component
         );
 
         // Llamar al ESP32
-        $url = "http://192.168.1.3/start-enroll?user_id=" . $this->user_id;
+        $url = "http://192.168.1.7/start-enroll?user_id=" . $this->user_id;
 
         try {
             $resp = Http::timeout(5)->get($url);
@@ -65,7 +65,7 @@ class HuellasCreate extends Component
     $this->user_id = null;
 
     try {
-        Http::timeout(3)->get('http://192.168.1.3/reset-enroll');
+        Http::timeout(3)->get('http://192.168.1.7/reset-enroll');
     } catch (\Exception $e) {
         // opcional: mostrar algo
     }

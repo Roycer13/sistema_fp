@@ -16,7 +16,7 @@ class DocumentosCreate extends Component
     protected $rules = [
         'carnetFile' => 'required|file|mimes:pdf|max:2048',
         'tituloFile' => 'required|file|mimes:pdf,doc,docx|max:2048',
-        'contratoFile' => 'nullable|file|mimes:pdf,doc,docx|max:5120',
+        'contratoFile' => 'required|file|mimes:pdf|max:5120',
         'libretaFile' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
         'croquisFile' => 'required|file|mimes:pdf,jpg,jpeg,png|max:2048',
         'imgFuncionFile' => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:2048',
@@ -30,6 +30,8 @@ class DocumentosCreate extends Component
         'croquisFile.required' => 'El archivo PDF del croquis es obligatorio.',
         'imgMemoFile.required' => 'El archivo PDF del memorandum es obligatorio.',
         'imgInicialFile.required' => 'El archivo PDF del memorandum inicial es obligatorio.',
+        'contratoFile.required'  => 'El contrato en formato PDF es obligatorio.',
+        'contratoFile.mimes'     => 'El contrato debe estar en formato PDF.',
     ];
 
     public function render()
@@ -100,12 +102,24 @@ class DocumentosCreate extends Component
         // Verificar que hay datos antes de crear el registro
         if (!empty($dataParaGuardar) && isset($dataParaGuardar['user_id'])) {
             // Guardar en la base de datos
+            $documento = Documentos::create($dataParaGuardar);
             Documentos::create($dataParaGuardar);
-
+            if ($documento->contrato) {
+                try {
+                    app(\App\Services\ContractOcrService::class)->process($documento);
+                } catch (\Throwable $e) {
+                    // sin \Log, usamos logger()
+                    logger()->error('Error OCR contrato al crear documentos', [
+                        'message'      => $e->getMessage(),
+                        'documento_id' => $documento->id,
+                    ]);
+                }
+            }
             session()->flash('message', 'Documentos guardados exitosamente.');
             return redirect()->route("documentos.index");
         } else {
             session()->flash('error', 'No se proporcionaron archivos o no se pudo identificar al usuario.');
         }
+
     }
 }

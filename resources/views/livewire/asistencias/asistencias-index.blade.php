@@ -67,7 +67,9 @@
                 <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr class="bg-gray-50/80 border-b border-gray-200 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">
+                        @can('asistencias.ver')
                             <th class="px-6 py-4">ID</th>
+                        @endcan
                             <th class="px-6 py-4">Personal</th>
                             <th class="px-6 py-4">
                                 <button wire:click.prevent="ordenar('apellido_pat')" class="group flex items-center space-x-1 hover:text-blue-600 focus:outline-none">
@@ -88,11 +90,11 @@
                     <tbody class="divide-y divide-gray-100">
                         @forelse ($datos as $fila)
                         <tr class="hover:bg-blue-50/50 transition-colors duration-150 ease-in-out group">
-
+                        @can('asistencias.ver')
                             <td class="px-6 py-4 text-sm text-gray-500 font-mono">
                                 #{{ $fila->user_id }}
                             </td>
-
+                        @endcan
                             <td class="px-6 py-4">
                                 <div class="flex items-center">
                                     <div class="h-12 w-12 rounded-full ring-2 ring-white shadow-md overflow-hidden relative">
