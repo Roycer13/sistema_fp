@@ -8,16 +8,35 @@ use Livewire\Component;
 
 class DocumentosShow extends Component
 {
-    public $documento; // Esta variable pública se pasa automáticamente a la vista
+    public Documentos $documento;
 
     public function mount($id)
     {
-        // Buscamos el documento por ID
-        $doc = Documentos::find($id);
+        // Buscar documento o 404
+        $doc = Documentos::findOrFail($id);
 
-        // Verificación de seguridad (Opcional pero recomendada):
-        // Si no es admin y el documento no le pertenece, abortamos.
-        if (!Auth::user()->hasRole('admin') && $doc->user_id !== Auth::id()) {
+        // Usuario autenticado
+        $user = Auth::user();
+        if (!$user) {
+            abort(403, 'Debes iniciar sesión.');
+        }
+
+        // DEBUG: esto nos dirá qué ve Laravel en el equipo B
+        logger()->info('DEBUG DocumentosShow', [
+            'auth_id'      => $user->id,
+            'auth_email'   => $user->email,
+            'auth_roles'   => $user->getRoleNames()->toArray(),
+            'doc_id'       => $doc->id,
+            'doc_user_id'  => $doc->user_id,
+        ]);
+
+        $esAdmin = $user->hasRole('admin');
+        $esDueno = ($doc->user_id === $user->id);
+
+        // Regla de acceso:
+        //  - ADMIN: SIEMPRE puede ver
+        //  - NO admin: solo si el doc le pertenece o si el user_id es null
+        if (!$esAdmin && !$esDueno && !is_null($doc->user_id)) {
             abort(403, 'No tienes permiso para ver este documento.');
         }
 
@@ -26,9 +45,8 @@ class DocumentosShow extends Component
 
     public function render()
     {
-        // NO SOBRESCRIBAS $this->documento AQUÍ.
-        // Livewire ya pasa las propiedades públicas ($this->documento) a la vista automáticamente.
-
-        return view('livewire.documentos.documentos-show');
+        return view('livewire.documentos.documentos-show', [
+            'documento' => $this->documento,
+        ]);
     }
 }
