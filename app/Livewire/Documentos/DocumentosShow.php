@@ -20,11 +20,6 @@ class DocumentosShow extends Component
         if (!$user) {
             abort(403, 'Debes iniciar sesión.');
         }
-
-<<<<<<< HEAD
-        // DEBUG: esto nos dirá qué ve Laravel en el equipo B
-=======
->>>>>>> ec1787a (revision de la ip ESP32)
         logger()->info('DEBUG DocumentosShow', [
             'auth_id'      => $user->id,
             'auth_email'   => $user->email,
