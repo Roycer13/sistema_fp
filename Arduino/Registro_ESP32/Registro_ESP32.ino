@@ -9,7 +9,7 @@ const char* WIFI_SSID = "Ramos Cansay";
 const char* WIFI_PASS = "R4m0s1C4ns4y2";
 
 // URL base del servidor Laravel
-String API_HOST = "http://192.168.1.10:8000"; // AJUSTAR SI CAMBIA IP
+String API_HOST = "http://127.0.0.1:8000"; // AJUSTAR SI CAMBIA IP
 
 // ================= SENSOR AS608 ==========================
 HardwareSerial fingerSerial(1);

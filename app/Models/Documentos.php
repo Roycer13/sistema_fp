@@ -18,7 +18,7 @@ class Documentos extends Model
     ];
     public function datos()
     {
-        return $this->hasMany(\App\Models\Datos::class,  'id_documentos');
+        return $this->hasMany(Datos::class,  'id_documentos');
     }
     public function documentosTitulos()
     {

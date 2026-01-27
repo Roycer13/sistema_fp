@@ -47,8 +47,8 @@
           <tr>
             @can('profesiones.ver')
             <th scope="col" class="px-6 py-3">ID</th>
-            <th scope="col" class="px-6 py-3">Usuario</th>
             @endcan
+            <th scope="col" class="px-6 py-3">Usuario</th>
             <th scope="col" class="px-6 py-3">Profesión</th>
             <th scope="col" class="px-6 py-3">Cargo</th>
             <th scope="col" class="px-6 py-3">Grado académico</th>
@@ -64,16 +64,11 @@
           @foreach ($profesiones as $profesione)
           <tr class="odd:bg-gray-100 even:bg-white hover:bg-yellow-50 transition">
             @can('profesiones.ver')
-            <td class="px-6 py-3 font-bold text-blue-900">{{ $profesione->id }}</td>
-
-            <td class="px-6 py-3 text-blue-900">
-              @if($profesione->user)
-                {{ $profesione->user->id }},{{ $profesione->user->name }}
-              @else
-                Usuario no encontrado
-              @endif
-            </td>
+            <td class="px-6 py-3 font-bold text-blue-900">
+    {{ $profesione->user?->id ?? 'Usuario no disponible' }}
+</td>
             @endcan
+            <td class="px-6 py-3 text-gray-800">{{ $profesione->user->name }}</td>
             <td class="px-6 py-3 text-gray-800">{{ $profesione->profesion }}</td>
             <td class="px-6 py-3 text-gray-700">{{ $profesione->cargo }}</td>
             <td class="px-6 py-3 text-gray-700">{{ $profesione->grado_aca }}</td>

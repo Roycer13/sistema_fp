@@ -11,13 +11,15 @@ class ProfesionesIndex extends Component
     public function render()
     {
 
-        $profesiones = Profesiones::get();
-        $query = Profesiones::query();
+
+    $query = Profesiones::query()->whereHas('user');
 
     if (!Auth::user()->hasRole('admin')) {
         $query->where('user_id', Auth::id());
     }
-   $profesiones = $query->with('user')->get();
+
+    $profesiones = $query->with('user')->get();
+
 
 
         return view('livewire.profesiones.profesiones-index',compact('profesiones'));
